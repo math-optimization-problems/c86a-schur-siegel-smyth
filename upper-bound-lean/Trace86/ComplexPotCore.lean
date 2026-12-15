@@ -32,10 +32,11 @@ def evalRealSegPotOpt (getKnot : Nat → Int) (getHeight getSlope : Nat → Iv)
 def complexPowSumLoop (aIv bIv : Iv) (M : List Iv) : Nat → Nat → Iv → Iv → Iv → Iv
   | 0, _, _, _, acc => acc
   | n + 1, r, pRe, pIm, acc =>
-    let nRe := ivSub (ivMul pRe aIv) (ivMul pIm bIv)
-    let nIm := ivAdd (ivMul pRe bIv) (ivMul pIm aIv)
-    let term := ivMul (ivDivNat nRe r) (M.getD r ivZero)
-    complexPowSumLoop aIv bIv M n (Nat.add r 1) nRe nIm (ivSub acc term)
+    match ivSub (ivMul pRe aIv) (ivMul pIm bIv), ivAdd (ivMul pRe bIv) (ivMul pIm aIv) with
+    | (nRe1, nRe2), (nIm1, nIm2) =>
+      match ivSub acc (ivMul (ivDivNat (nRe1, nRe2) r) (M.getD r ivZero)) with
+      | (ac1, ac2) =>
+        complexPowSumLoop aIv bIv M n (Nat.add r 1) (nRe1, nRe2) (nIm1, nIm2) (ac1, ac2)
 
 def evalFarNodeComplexPotOpt (uS vS : Int) (nd : NodeData) : Option Iv :=
   match nd.2.2.2.1, nd.2.2.2.2.1 with
@@ -69,26 +70,26 @@ def evalComplexPotTree (getTree : Nat → TreeNode) (getKnot : Nat → Int)
     (getHeight getSlope : Nat → Iv) (uS vS : Int) : Nat → Nat → Bool × Iv
   | 0, _ => (false, ivZero)
   | fuel + 1, idB =>
-    let tB := getTree idB
-    let nd := tB.1
-    match evalFarNodeComplexPotOpt uS vS nd with
-    | some v => (true, v)
-    | none =>
-      match Nat.beq nd.2.1 (Nat.add nd.1 1) with
-      | true =>
-        match vS == 0 with
-        | false => (false, ivZero)
+    match getTree idB with
+    | (nd, (lId, rId)) =>
+      match evalFarNodeComplexPotOpt uS vS nd with
+      | some v => (true, v)
+      | none =>
+        match Nat.beq nd.2.1 (Nat.add nd.1 1) with
         | true =>
-          match evalRealSegPotOpt getKnot getHeight getSlope uS nd.1 with
-          | some v => (true, v)
-          | none => (false, ivZero)
-      | false =>
-        match evalComplexPotTree getTree getKnot getHeight getSlope uS vS fuel tB.2.1 with
-        | (false, _) => (false, ivZero)
-        | (true, vL) =>
-          match evalComplexPotTree getTree getKnot getHeight getSlope uS vS fuel tB.2.2 with
+          match vS == 0 with
+          | false => (false, ivZero)
+          | true =>
+            match evalRealSegPotOpt getKnot getHeight getSlope uS nd.1 with
+            | some v => (true, v)
+            | none => (false, ivZero)
+        | false =>
+          match evalComplexPotTree getTree getKnot getHeight getSlope uS vS fuel lId with
           | (false, _) => (false, ivZero)
-          | (true, vR) => (true, ivAdd vL vR)
+          | (true, vL) =>
+            match evalComplexPotTree getTree getKnot getHeight getSlope uS vS fuel rId with
+            | (false, _) => (false, ivZero)
+            | (true, vR) => (true, ivAdd vL vR)
 
 def derivCoeffsGo (k : Nat) : List Int → List Int
   | [] => []
@@ -109,9 +110,11 @@ def deriv2AbsCoeffs : List Int → List Nat
 
 def evalPolyC (cs : List Int) (zRe zIm : Iv) : Iv × Iv :=
   cs.foldr (fun c acc =>
-    let r := ivAdd (Int.mul c SI, Int.mul c SI) (ivSub (ivMul zRe acc.1) (ivMul zIm acc.2))
-    let i := ivAdd (ivMul zRe acc.2) (ivMul zIm acc.1)
-    (r, i)) (ivZero, ivZero)
+    match acc with
+    | ((a1, a2), (b1, b2)) =>
+      match ivAdd (Int.mul c SI, Int.mul c SI) (ivSub (ivMul zRe (a1, a2)) (ivMul zIm (b1, b2))),
+            ivAdd (ivMul zRe (b1, b2)) (ivMul zIm (a1, a2)) with
+      | (r1, r2), (i1, i2) => ((r1, r2), (i1, i2))) (ivZero, ivZero)
 
 def evalAbsPolyNat : List Nat → Nat → Nat
   | [], _ => 0

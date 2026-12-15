@@ -51,4 +51,23 @@ def checkTreeRange : Nat → Nat → Bool
     | true => checkTreeRange n (Nat.add i 1)
     | false => false
 
+
+theorem checkTreeRange_add : ∀ (m n i : Nat),
+    checkTreeRange m i = true → checkTreeRange n (i + m) = true →
+    checkTreeRange (m + n) i = true
+  | 0, n, i, _, hn => by simp only [Nat.zero_add, Nat.add_zero] at hn ⊢; exact hn
+  | m + 1, n, i, hm, hn => by
+    have hmn : m + 1 + n = (m + n) + 1 := Nat.succ_add m n
+    rw [hmn]
+    unfold checkTreeRange at hm ⊢
+    dsimp only at hm ⊢
+    cases h : (Nat.ble (getTree i).1.2.2.1.natAbs (Nat.mul 8 Trace86.Fmm.S) &&
+               Trace86.Fmm.checkInternalNodeFast getKnot (getTree i).1 (getTree (getTree i).2.1).1 (getTree (getTree i).2.2).1) with
+    | false => rw [h] at hm; cases hm
+    | true =>
+      rw [h] at hm; dsimp only at hm ⊢
+      have heq : Nat.add i 1 + m = i + (m + 1) := by change i + 1 + m = i + (m + 1); omega
+      rw [← heq] at hn
+      exact checkTreeRange_add m n (Nat.add i 1) hm hn
+
 end Trace86.Cert

@@ -390,9 +390,9 @@ def logDiv (a b : Nat) : Int × Int :=
 
 def logRatDiv2 (A B : Nat) : Nat × Nat :=
   let zl := Nat.div (Nat.mul (Nat.sub A B) logS) (Nat.add A B)
-  let z2 := Nat.div (Nat.mul zl zl) logS
-  let pw1 := Nat.div (Nat.mul zl z2) logS
-  let pw2 := Nat.div (Nat.mul pw1 z2) logS
+  let z2 := Nat.shiftRight (Nat.mul zl zl) 100
+  let pw1 := Nat.shiftRight (Nat.mul zl z2) 100
+  let pw2 := Nat.shiftRight (Nat.mul pw1 z2) 100
   let acc := Nat.add zl (Nat.div pw1 3)
   let tail := Nat.div (Nat.add (Nat.mul 9 (Nat.add pw2 6)) 39) 40
   (Nat.mul 2 acc, Nat.mul 2 (Nat.add (Nat.add acc 14) tail))
@@ -407,24 +407,24 @@ def LOG_BIAS : Nat := 162259276829213363391578010288128
 def logDivBiased (a b : Nat) : Nat × Nat :=
   match Nat.ble b a with
   | true =>
-    let s := expPosStep a 1 2 (expPosStep a 2 4 (findExpPosHi a b))
-    let en := s.1
-    let B := s.2
-    let iRaw := Nat.div (Nat.mul 512 (Nat.sub a B)) B
-    let i := match Nat.ble 512 iRaw with | true => 511 | false => iRaw
-    let r := logRatDiv2 (Nat.mul 512 a) (Nat.mul (Nat.add 512 i) B)
-    let t := logTab512 i
-    (Nat.add (Nat.add LOG_BIAS (Nat.add r.1 t.1)) (Nat.mul en log2Pair.1),
-     Nat.add (Nat.add LOG_BIAS (Nat.add r.2 t.2)) (Nat.mul en log2Pair.2))
+    match expPosStep a 1 2 (expPosStep a 2 4 (findExpPosHi a b)) with
+    | (en, B) =>
+      let iRaw := Nat.div (Nat.mul 512 (Nat.sub a B)) B
+      let i := match Nat.ble 512 iRaw with | true => 511 | false => iRaw
+      match logRatDiv2 (Nat.mul 512 a) (Nat.mul (Nat.add 512 i) B), logTab512 i with
+      | (r1, r2), (t1, t2) =>
+        (Nat.add (Nat.add LOG_BIAS (Nat.add r1 t1)) (Nat.mul en log2Pair.1),
+         Nat.add (Nat.add LOG_BIAS (Nat.add r2 t2)) (Nat.mul en log2Pair.2))
   | false =>
-    let s := findExpNegCore a b
-    let en1 := Nat.add s.1 1
-    let A := Nat.mul s.2 2
-    let iRaw := Nat.div (Nat.mul 512 (Nat.sub A b)) b
-    let i := match Nat.ble 512 iRaw with | true => 511 | false => iRaw
-    let r := logRatDiv2 (Nat.mul 512 A) (Nat.mul (Nat.add 512 i) b)
-    let t := logTab512 i
-    (Nat.sub (Nat.add LOG_BIAS (Nat.add r.1 t.1)) (Nat.mul en1 log2Pair.2),
-     Nat.sub (Nat.add LOG_BIAS (Nat.add r.2 t.2)) (Nat.mul en1 log2Pair.1))
+    match findExpNegCore a b with
+    | (s1, s2) =>
+      let en1 := Nat.add s1 1
+      let A := Nat.mul s2 2
+      let iRaw := Nat.div (Nat.mul 512 (Nat.sub A b)) b
+      let i := match Nat.ble 512 iRaw with | true => 511 | false => iRaw
+      match logRatDiv2 (Nat.mul 512 A) (Nat.mul (Nat.add 512 i) b), logTab512 i with
+      | (r1, r2), (t1, t2) =>
+        (Nat.sub (Nat.add LOG_BIAS (Nat.add r1 t1)) (Nat.mul en1 log2Pair.2),
+         Nat.sub (Nat.add LOG_BIAS (Nat.add r2 t2)) (Nat.mul en1 log2Pair.1))
 
 end AuxCore

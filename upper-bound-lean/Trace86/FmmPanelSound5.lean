@@ -482,8 +482,15 @@ theorem addM2LToLocal_sound {N : ℕ} {e G : ℕ → ℝ} {getKnot : Nat → Int
   have hc0raw := addM2LToLocalC0_spec (fun k hk => hbM k (by omega)) P_ORD 1 1 _ _ le_rfl le_rfl (Or.inl ⟨rfl, rfl⟩)
     (InIv_mul hlogd hm0B)
   have hc0_iv : InIv c0Exact (addM2LToLocalC0 bM P_ORD 1 1 (ivMul (ivLogRat (mP - B.2.2.1).natAbs S) (B.2.2.2.2.2.headD ivZero))) := by
-    convert hc0raw using 1
-    dsimp [c0Exact]; congr 1
+    have hEq : Real.log |d| * blockNormMoment e G B.1 B.2.1 mB hB_r 0 +
+        ∑ j ∈ Finset.range P_ORD, (-1 : ℝ) ^ (1 + j - 1) / ((1 + j : ℕ) : ℝ) *
+          (β ^ (1 + j) * blockNormMoment e G B.1 B.2.1 mB hB_r (1 + j)) = c0Exact := by
+      refine congrArg (fun s => Real.log |d| * blockNormMoment e G B.1 B.2.1 mB hB_r 0 + s) ?_
+      refine Finset.sum_congr rfl fun j _ => ?_
+      have h1 : 1 + j - 1 = j := Nat.add_sub_cancel_left 1 j
+      have h2 : 1 + j = j + 1 := Nat.add_comm 1 j
+      rw [h1, h2]
+    rwa [hEq] at hc0raw
   set rhoHi := cdiv ((hP + B.2.2.2.1) * SI) (mP - B.2.2.1).natAbs
   have hrhoHi : (S : ℝ) * ρ ≤ (rhoHi : ℝ) := by
     have heq : (S : ℝ) * ρ = (((hP + B.2.2.2.1) * SI : Int) : ℝ) / ((mP - B.2.2.1).natAbs : ℝ) := by

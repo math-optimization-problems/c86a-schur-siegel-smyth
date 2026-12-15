@@ -596,6 +596,11 @@ theorem logDiv_sound {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
 theorem logRatDiv2_eq (A B : ℕ) : logRatDiv2 A B = logRatDiv logS 2 A B := by
   unfold logRatDiv2 logRatDiv atanhDivGo atanhDivGo atanhDivGo
   dsimp only
+  have hsr : ∀ x, Nat.shiftRight x 100 = Nat.div x logS := fun x => by
+    change x >>> 100 = x / logS
+    rw [Nat.shiftRight_eq_div_pow]
+    rfl
+  simp only [hsr]
   have h0 : 0 + (A - B) * logS / (A + B) / 1 = (A - B) * logS / (A + B) := by simp
   rw [h0]
   rfl
@@ -700,18 +705,24 @@ theorem logDivBiased_sound {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
       cases hb0 : Nat.ble 512 (Nat.div (Nat.mul 512 (Nat.sub a s.2)) s.2) with
       | false => rfl
       | true => exfalso; have hge : 512 ≤ (512 * (a - s.2)) / s.2 := Nat.ble_eq.mp hb0; omega
+    rcases hsEq : s with ⟨en, B⟩
+    rw [hsEq] at hble_f hB hle hlt hBpos
+    dsimp only at hble_f hB hle hlt hBpos ⊢
     rw [hble_f]; dsimp only
-    have hstep := hB_le_step a s.2 hBpos hle hlt
-    have hlog : Real.log ((a : ℝ) / b) = (s.1 : ℝ) * Real.log 2 + Real.log ((a : ℝ) / s.2) := by
-      have hratio : (a : ℝ) / b = (2 : ℝ) ^ s.1 * ((a : ℝ) / s.2) := by
-        rw [hB]; push_cast; have h2 : (2 : ℝ) ^ s.1 ≠ 0 := by positivity
+    have hstep := hB_le_step a B hBpos hle hlt
+    rcases hrEq : logRatDiv2 (Nat.mul 512 a) (Nat.mul (Nat.add 512 (Nat.div (Nat.mul 512 (Nat.sub a B)) B)) B) with ⟨r1, r2⟩
+    rcases htEq : logTab512 (Nat.div (Nat.mul 512 (Nat.sub a B)) B) with ⟨t1, t2⟩
+    rw [hrEq, htEq] at hstep; dsimp only at hstep ⊢
+    have hlog : Real.log ((a : ℝ) / b) = (en : ℝ) * Real.log 2 + Real.log ((a : ℝ) / B) := by
+      have hratio : (a : ℝ) / b = (2 : ℝ) ^ en * ((a : ℝ) / B) := by
+        rw [hB]; push_cast; have h2 : (2 : ℝ) ^ en ≠ 0 := by positivity
         have hb' : (0 : ℝ) < b := by exact_mod_cast hb
         field_simp [hb'.ne', h2]
       rw [hratio, Real.log_mul (by positivity) (div_pos (by exact_mod_cast ha) (by exact_mod_cast hBpos)).ne', Real.log_pow]
-    have he' : (0 : ℝ) ≤ (s.1 : ℝ) := Nat.cast_nonneg _
-    have m1 : (s.1 : ℝ) * (log2Pair.1 : ℝ) ≤ (logS : ℝ) * ((s.1 : ℝ) * Real.log 2) := by
+    have he' : (0 : ℝ) ≤ (en : ℝ) := Nat.cast_nonneg _
+    have m1 : (en : ℝ) * (log2Pair.1 : ℝ) ≤ (logS : ℝ) * ((en : ℝ) * Real.log 2) := by
       have h := mul_le_mul_of_nonneg_left hl2.1 he'; linarith
-    have m2 : (logS : ℝ) * ((s.1 : ℝ) * Real.log 2) ≤ (s.1 : ℝ) * (log2Pair.2 : ℝ) := by
+    have m2 : (logS : ℝ) * ((en : ℝ) * Real.log 2) ≤ (en : ℝ) * (log2Pair.2 : ℝ) := by
       have h := mul_le_mul_of_nonneg_left hl2.2 he'; linarith
     rw [hlog, mul_add]
     simp only [haddC, hmulC] at hstep ⊢
@@ -730,41 +741,47 @@ theorem logDivBiased_sound {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
       cases hb0 : Nat.ble 512 (Nat.div (Nat.mul 512 (Nat.sub (Nat.mul s.2 2) b)) b) with
       | false => rfl
       | true => exfalso; have hge : 512 ≤ (512 * (Nat.mul s.2 2 - b)) / b := Nat.ble_eq.mp hb0; omega
+    rcases hsEq : s with ⟨s1, s2⟩
+    rw [hsEq] at hble_f hA hltb hleb hle_b hlt_2b
+    dsimp only at hble_f hA hltb hleb hle_b hlt_2b ⊢
     rw [hble_f]; dsimp only
-    have hstep := hB_le_step (Nat.mul s.2 2) b hb hle_b hlt_2b
-    have hlog : Real.log ((a : ℝ) / b) = -(((s.1 + 1 : ℕ) : ℝ) * Real.log 2) + Real.log (((Nat.mul s.2 2 : ℕ) : ℝ) / b) := by
-      have hratio : (a : ℝ) / b = ((2 : ℝ) ^ (s.1 + 1))⁻¹ * (((Nat.mul s.2 2 : ℕ) : ℝ) / b) := by
-        have hA2 : Nat.mul s.2 2 = a * 2 ^ (s.1 + 1) := by change s.2 * 2 = _; rw [hA, pow_succ, Nat.mul_assoc]
-        rw [hA2]; push_cast; have h2 : (2 : ℝ) ^ (s.1 + 1) ≠ 0 := by positivity
+    have hstep := hB_le_step (Nat.mul s2 2) b hb hle_b hlt_2b
+    set i := Nat.div (Nat.mul 512 (Nat.sub (Nat.mul s2 2) b)) b
+    rcases hrEq : logRatDiv2 (Nat.mul 512 (Nat.mul s2 2)) (Nat.mul (Nat.add 512 i) b) with ⟨r1, r2⟩
+    rcases htEq : logTab512 i with ⟨t1, t2⟩
+    rw [hrEq, htEq] at hstep; dsimp only at hstep ⊢
+    have hlog : Real.log ((a : ℝ) / b) = -(((s1 + 1 : ℕ) : ℝ) * Real.log 2) + Real.log (((Nat.mul s2 2 : ℕ) : ℝ) / b) := by
+      have hratio : (a : ℝ) / b = ((2 : ℝ) ^ (s1 + 1))⁻¹ * (((Nat.mul s2 2 : ℕ) : ℝ) / b) := by
+        have hA2 : Nat.mul s2 2 = a * 2 ^ (s1 + 1) := by change s2 * 2 = _; rw [hA, pow_succ, Nat.mul_assoc]
+        rw [hA2]; push_cast; have h2 : (2 : ℝ) ^ (s1 + 1) ≠ 0 := by positivity
         have hb' : (0 : ℝ) < b := by exact_mod_cast hb
         field_simp [hb'.ne', h2]
-      have hApos : 0 < Nat.mul s.2 2 := by change 0 < s.2 * 2; omega
+      have hApos : 0 < Nat.mul s2 2 := by change 0 < s2 * 2; omega
       rw [hratio, Real.log_mul (by positivity) (div_pos (by exact_mod_cast hApos) (by exact_mod_cast hb)).ne', Real.log_inv, Real.log_pow]
-    have hs1_le : s.1 + 1 ≤ 129 := by
+    have hs1_le : s1 + 1 ≤ 129 := by
       by_contra hgt
-      have hge129 : 129 ≤ s.1 := by omega
-      have hpow : 2 ^ 129 ≤ 2 ^ s.1 := Nat.pow_le_pow_right (by decide) hge129
+      have hge129 : 129 ≤ s1 := by omega
+      have hpow : 2 ^ 129 ≤ 2 ^ s1 := Nat.pow_le_pow_right (by decide) hge129
       have : a * 2 ^ 128 < a * 2 ^ 129 := by
         have : 2 ^ 128 < 2 ^ 129 := by decide
         exact Nat.mul_lt_mul_of_pos_left this ha
-      have : a * 2 ^ 129 ≤ s.2 := by rw [hA]; exact Nat.mul_le_mul_left a hpow
+      have : a * 2 ^ 129 ≤ s2 := by rw [hA]; exact Nat.mul_le_mul_left a hpow
       omega
-    have hsub_ok : (s.1 + 1) * log2Pair.2 ≤ LOG_BIAS := by
+    have hsub_ok : (s1 + 1) * log2Pair.2 ≤ LOG_BIAS := by
       have h129 : 129 * log2Pair.2 ≤ LOG_BIAS := by decide
-      have hmul : (s.1 + 1) * log2Pair.2 ≤ 129 * log2Pair.2 := Nat.mul_le_mul_right _ hs1_le
+      have hmul : (s1 + 1) * log2Pair.2 ≤ 129 * log2Pair.2 := Nat.mul_le_mul_right _ hs1_le
       exact hmul.trans h129
     have hl2_le : log2Pair.1 ≤ log2Pair.2 := by decide
-    have hsub_ok1 : (s.1 + 1) * log2Pair.1 ≤ LOG_BIAS := (Nat.mul_le_mul_left _ hl2_le).trans hsub_ok
-    have he' : (0 : ℝ) ≤ ((s.1 + 1 : ℕ) : ℝ) := Nat.cast_nonneg _
-    have m1 : ((s.1 + 1 : ℕ) : ℝ) * (log2Pair.1 : ℝ) ≤ (logS : ℝ) * (((s.1 + 1 : ℕ) : ℝ) * Real.log 2) := by
+    have hsub_ok1 : (s1 + 1) * log2Pair.1 ≤ LOG_BIAS := (Nat.mul_le_mul_left _ hl2_le).trans hsub_ok
+    have he' : (0 : ℝ) ≤ ((s1 + 1 : ℕ) : ℝ) := Nat.cast_nonneg _
+    have m1 : ((s1 + 1 : ℕ) : ℝ) * (log2Pair.1 : ℝ) ≤ (logS : ℝ) * (((s1 + 1 : ℕ) : ℝ) * Real.log 2) := by
       have h := mul_le_mul_of_nonneg_left hl2.1 he'; linarith
-    have m2 : (logS : ℝ) * (((s.1 + 1 : ℕ) : ℝ) * Real.log 2) ≤ ((s.1 + 1 : ℕ) : ℝ) * (log2Pair.2 : ℝ) := by
+    have m2 : (logS : ℝ) * (((s1 + 1 : ℕ) : ℝ) * Real.log 2) ≤ ((s1 + 1 : ℕ) : ℝ) * (log2Pair.2 : ℝ) := by
       have h := mul_le_mul_of_nonneg_left hl2.2 he'; linarith
     rw [hlog, mul_add, mul_neg]
-    set i := Nat.div (Nat.mul 512 (Nat.sub (Nat.mul s.2 2) b)) b
-    have hleL : Nat.mul (Nat.add s.1 1) log2Pair.2 ≤ Nat.add LOG_BIAS (Nat.add (logRatDiv2 (Nat.mul 512 (Nat.mul s.2 2)) (Nat.mul (Nat.add 512 i) b)).1 (logTab512 i).1) :=
+    have hleL : Nat.mul (Nat.add s1 1) log2Pair.2 ≤ Nat.add LOG_BIAS (Nat.add r1 t1) :=
       hsub_ok.trans (Nat.le_add_right _ _)
-    have hleR : Nat.mul (Nat.add s.1 1) log2Pair.1 ≤ Nat.add LOG_BIAS (Nat.add (logRatDiv2 (Nat.mul 512 (Nat.mul s.2 2)) (Nat.mul (Nat.add 512 i) b)).2 (logTab512 i).2) :=
+    have hleR : Nat.mul (Nat.add s1 1) log2Pair.1 ≤ Nat.add LOG_BIAS (Nat.add r2 t2) :=
       hsub_ok1.trans (Nat.le_add_right _ _)
     rw [hsubC _ _ hleL, hsubC _ _ hleR]
     simp only [haddC, hmulC, Nat.cast_add, Nat.cast_one] at hstep m1 m2 ⊢

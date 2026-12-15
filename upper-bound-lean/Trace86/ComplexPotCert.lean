@@ -313,6 +313,10 @@ private lemma complexPowSumLoop_sound {aIv bIv : Iv} {w : ℂ} {M : List Iv} {fM
   | 0, _, _, _, _, _, _, _, _, _, hacc => by simpa [complexPowSumLoop] using hacc
   | n + 1, r, pRe, pIm, acc, accR, hr1, hrn, hpRe, hpIm, hacc => by
     unfold complexPowSumLoop; dsimp only
+    rcases hnReEq : ivSub (ivMul pRe aIv) (ivMul pIm bIv) with ⟨nRe1, nRe2⟩
+    rcases hnImEq : ivAdd (ivMul pRe bIv) (ivMul pIm aIv) with ⟨nIm1, nIm2⟩
+    rcases hacEq : ivSub acc (ivMul (ivDivNat (nRe1, nRe2) r) (M.getD r ivZero)) with ⟨ac1, ac2⟩
+    dsimp only
     have hrEq : r = (r - 1) + 1 := by omega
     have hpowRe : (w ^ r).re = (w ^ (r - 1)).re * w.re - (w ^ (r - 1)).im * w.im := by
       conv_lhs => rw [hrEq, pow_succ, Complex.mul_re]
@@ -334,9 +338,13 @@ private lemma complexPowSumLoop_sound {aIv bIv : Iv} {w : ℂ} {M : List Iv} {fM
     have hterm : InIv (((w ^ r).re / (r : ℝ)) * fM r)
         (ivMul (ivDivNat (ivSub (ivMul pRe aIv) (ivMul pIm bIv)) r) (M.getD r ivZero)) :=
       InIv_mul hdiv (hM r (by omega))
-    have hrec := complexPowSumLoop_sound ha hb hM n (r + 1) _ _ _
+    rw [hnReEq] at hnRe hdiv hterm
+    rw [hnImEq] at hnIm
+    have hacc' := InIv_sub hacc hterm
+    rw [hacEq] at hacc'
+    have hrec := complexPowSumLoop_sound ha hb hM n (r + 1) (nRe1, nRe2) (nIm1, nIm2) (ac1, ac2)
       (accR - ((w ^ r).re / (r : ℝ)) * fM r) (by omega) (by omega)
-      (by simpa using hnRe) (by simpa using hnIm) (InIv_sub hacc hterm)
+      (by simpa using hnRe) (by simpa using hnIm) hacc'
     convert hrec using 1
     rw [Finset.sum_range_succ']
     have hshift : ∑ j ∈ Finset.range n, ((w ^ (r + (j + 1))).re / (((r + (j + 1) : ℕ) : ℝ))) * fM (r + (j + 1)) =
@@ -691,56 +699,58 @@ theorem evalComplexPotTree_sound {N : ℕ} {e G : ℕ → ℝ} {getTree : Nat �
     intro idB hok
     unfold evalComplexPotTree at hok ⊢; dsimp only at hok ⊢
     obtain ⟨hVB, _, hChB⟩ := hT idB
-    cases hfar : evalFarNodeComplexPotOpt uS vS (getTree idB).1 with
+    rcases htB : getTree idB with ⟨nd, lId, rId⟩
+    rw [htB] at hVB hChB hok; dsimp only at hVB hChB hok ⊢
+    cases hfar : evalFarNodeComplexPotOpt uS vS nd with
     | some v =>
       simp only [hfar] at hok ⊢
       exact evalFarNodeComplexPotOpt_sound hD hVB hfar
     | none =>
       simp only [hfar] at hok ⊢
-      cases hleaf : Nat.beq (getTree idB).1.2.1 (Nat.add (getTree idB).1.1 1) with
+      cases hleaf : Nat.beq nd.2.1 (Nat.add nd.1 1) with
       | true =>
         simp only [hleaf] at hok ⊢
-        have hhiEq : (getTree idB).1.2.1 = (getTree idB).1.1 + 1 := Nat.eq_of_beq_eq_true hleaf
+        have hhiEq : nd.2.1 = nd.1 + 1 := Nat.eq_of_beq_eq_true hleaf
         cases hv0 : (vS == 0) with
         | false => simp only [hv0] at hok; simp at hok
         | true =>
           simp only [hv0] at hok ⊢
           have hvZ : vS = 0 := beq_iff_eq.mp hv0
-          cases hseg : evalRealSegPotOpt getKnot getHeight getSlope uS (getTree idB).1.1 with
+          cases hseg : evalRealSegPotOpt getKnot getHeight getSlope uS nd.1 with
           | none => simp only [hseg] at hok; simp at hok
           | some v =>
             simp only [hseg] at hok ⊢
-            have hloN : (getTree idB).1.1 < N := by have := hVB.1; have := hVB.2.1; omega
+            have hloN : nd.1 < N := by have := hVB.1; have := hVB.2.1; omega
             have h1 := evalRealSegPotOpt_sound hD hloN hseg
             rw [hhiEq, Nat.Ico_succ_singleton, Finset.sum_singleton, hvZ]
             simpa using h1
       | false =>
         simp only [hleaf] at hok ⊢
-        have hnotLeaf : (getTree idB).1.2.1 ≠ (getTree idB).1.1 + 1 := by
+        have hnotLeaf : nd.2.1 ≠ nd.1 + 1 := by
           intro h; change Nat.beq _ (_ + 1) = false at hleaf; rw [h, Nat.beq_refl] at hleaf; cases hleaf
         obtain ⟨hL1, hMid, hR2⟩ := hChB hnotLeaf
-        have hLlo := (hT (getTree idB).2.1).1.1
-        have hRlo := (hT (getTree idB).2.2).1.1
-        cases hrL : evalComplexPotTree getTree getKnot getHeight getSlope uS vS fuel (getTree idB).2.1 with
+        have hLlo := (hT lId).1.1
+        have hRlo := (hT rId).1.1
+        cases hrL : evalComplexPotTree getTree getKnot getHeight getSlope uS vS fuel lId with
         | mk okL vL =>
           cases okL with
           | false => simp only [hrL] at hok; simp at hok
           | true =>
             simp only [hrL] at hok ⊢
-            cases hrR : evalComplexPotTree getTree getKnot getHeight getSlope uS vS fuel (getTree idB).2.2 with
+            cases hrR : evalComplexPotTree getTree getKnot getHeight getSlope uS vS fuel rId with
             | mk okR vR =>
               cases okR with
               | false => simp only [hrR] at hok; simp at hok
               | true =>
                 simp only [hrR] at hok ⊢
-                have h1 := ih (getTree idB).2.1 (by rw [hrL])
-                have h2 := ih (getTree idB).2.2 (by rw [hrR])
+                have h1 := ih lId (by rw [hrL])
+                have h2 := ih rId (by rw [hrR])
                 rw [hrL] at h1; rw [hrR] at h2; dsimp only at h1 h2
-                have hsplit : ∑ k ∈ Finset.Ico (getTree idB).1.1 (getTree idB).1.2.1,
+                have hsplit : ∑ k ∈ Finset.Ico nd.1 nd.2.1,
                       ∫ y : ℝ, Real.log ‖((((uS : ℝ) / (S : ℝ)) : ℂ) + (((vS : ℝ) / (S : ℝ)) : ℂ) * Complex.I) - (y : ℂ)‖ * pwPiece e G k y =
-                    (∑ k ∈ Finset.Ico (getTree (getTree idB).2.1).1.1 (getTree (getTree idB).2.1).1.2.1,
+                    (∑ k ∈ Finset.Ico (getTree lId).1.1 (getTree lId).1.2.1,
                       ∫ y : ℝ, Real.log ‖((((uS : ℝ) / (S : ℝ)) : ℂ) + (((vS : ℝ) / (S : ℝ)) : ℂ) * Complex.I) - (y : ℂ)‖ * pwPiece e G k y) +
-                    (∑ k ∈ Finset.Ico (getTree (getTree idB).2.2).1.1 (getTree (getTree idB).2.2).1.2.1,
+                    (∑ k ∈ Finset.Ico (getTree rId).1.1 (getTree rId).1.2.1,
                       ∫ y : ℝ, Real.log ‖((((uS : ℝ) / (S : ℝ)) : ℂ) + (((vS : ℝ) / (S : ℝ)) : ℂ) * Complex.I) - (y : ℂ)‖ * pwPiece e G k y) := by
                   rw [← hL1, ← hR2, ← hMid]
                   exact (Finset.sum_Ico_consecutive _ hLlo.le (hMid.le.trans hRlo.le)).symm
@@ -852,10 +862,15 @@ private lemma evalPolyC_sound {z : ℂ} {zRe zIm : Iv} (hRe : InIv z.re zRe) (hI
         push_cast; rw [SI_cast]; field_simp [Sr_pos.ne']
       rw [← hcast]; exact h1
     unfold evalPolyC at *; simp only [List.foldr_cons] at *
+    rcases hfold : List.foldr _ (ivZero, ivZero) cs with ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩
+    rw [hfold] at ihRe ihIm; dsimp only at ihRe ihIm ⊢
+    rcases hrEq : ivAdd (Int.mul c SI, Int.mul c SI) (ivSub (ivMul zRe (a1, a2)) (ivMul zIm (b1, b2))) with ⟨r1, r2⟩
+    rcases hiEq : ivAdd (ivMul zRe (b1, b2)) (ivMul zIm (a1, a2)) with ⟨i1, i2⟩
+    dsimp only
     refine ⟨?_, ?_⟩
-    · rw [hev, Complex.add_re, Complex.intCast_re, Complex.mul_re]
+    · rw [hev, Complex.add_re, Complex.intCast_re, Complex.mul_re, ← hrEq]
       exact InIv_add hcIv (InIv_sub (InIv_mul hRe ihRe) (InIv_mul hIm ihIm))
-    · rw [hev, Complex.add_im, Complex.intCast_im, zero_add, Complex.mul_im]
+    · rw [hev, Complex.add_im, Complex.intCast_im, zero_add, Complex.mul_im, ← hiEq]
       exact InIv_add (InIv_mul hRe ihIm) (InIv_mul hIm ihRe)
 
 private lemma nat_le_ceil_div_mul (a s : ℕ) (hs : 0 < s) : a ≤ ((a + (s - 1)) / s) * s := by
