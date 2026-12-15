@@ -14,13 +14,13 @@ def LOG_BIAS_I : Int := 162259276829213363391578010288128
 def POLY_EPS_NAT : Nat := 12676506002282294014
 
 -- 1-Int ODE+FTC Kronecker parameters (handles |k * L_k| <= 80*S, deg <= 14):
--- 15 * (2 * M_ODE)^2 = 60 * 6400 * S^2 < 640000 * S^2 < B_ODE = 64 * M_ODE^2!
+-- 15 * (2 * M_ODE)^2 = 60 * M_ODE^2 < B_ODE = 64 * M_ODE^2.
 def M_ODE : Nat := 101412048018258352119736256430080
 def MM_ODE : Nat := 10284403483257537763468557390983440656142099160209874145928806400
 def B_ODE : Nat := 658201822928482416861987673022940201993094346253431945339443609600
 
--- Smaller 9-limb parameters for fast deg-8 path (handles |k * L_k| <= 16*S, deg <= 8):
--- 9 * (2 * M_ODE8)^2 = 36 * M_ODE8^2 < 64 * M_ODE8^2 = B_ODE8!
+-- Smaller 9-limb parameters for deg-8 path (handles |k * L_k| <= 16*S, deg <= 8):
+-- 9 * (2 * M_ODE8)^2 = 36 * M_ODE8^2 < 64 * M_ODE8^2 = B_ODE8.
 def M_ODE8 : Nat := 20282409603651670423947251286016
 def MM_ODE8 : Nat := 411376139330301510538742295639337626245683966408394965837152256
 def B_ODE8 : Nat := 26328072917139296674479506920917608079723773850137277813577744384
@@ -512,7 +512,7 @@ def polyDeg3Lower1IntStep2 (wLo wHi hPN d M b0Abs b0Lo b0Hi e0 : Nat)
   let rem4Hi := divCeilNat (Nat.mul S rem4B) b0Lo
   polyDeg3Lower1IntFinish wLo wHi b0Hi rem4Hi a1 a2 a3 ea1 ea2 ea3
 
--- Ultra-fast 4-pass Pascal-Horner polyDeg3Lower1Int (3.6× faster than polyDeg3LowerFast!)
+-- Four-pass Pascal-Horner evaluation for the cubic lower bound.
 def polyDeg3Lower1IntCore (coeff : List Int) (wIv : Iv) (mP hP : Int) : Option Poly3 :=
   match wIv.1, wIv.2, hP with
   | Int.ofNat wLo, Int.ofNat wHi, Int.ofNat hPN =>

@@ -1,26 +1,44 @@
 Schur-Siegel-Smyth Trace Constant Bounds (C_86a)
-Copyright 2026 G. Du
+Copyright (c) 2026 G. Du
 
+1. Adapted Lean 4 analytic modules (Apache License, Version 2.0):
 This repository includes and adapts Lean 4 analytic potential-theory and
-piecewise-linear closed-form reduction modules under `lower-bound-lean/AuxCommon/`,
-`lower-bound-lean/Trace86/`, `upper-bound-lean/AuxCommon/`, and
-`upper-bound-lean/Trace86/` (`Basic.lean`, `Resultant.lean`, `Northcott.lean`,
-`Averaging.lean`, `EnergyProof.lean`, `Energy/*.lean`, `Statement.lean`,
-`Measure.lean`, `ClosedForm.lean`, `Reduction.lean`) derived from:
+piecewise-linear closed-form reduction modules in:
+  - `lower-bound-lean/Challenge.lean`
+  - `lower-bound-lean/AuxCommon/` (`Basic.lean`, `ChallengeDefs.lean`,
+    `Resultant.lean`, `Northcott.lean`, `Averaging.lean`, `EnergyProof.lean`,
+    and `Energy/*.lean`)
+  - `lower-bound-lean/Trace86/` (`Statement.lean`, `Measure.lean`,
+    `ClosedForm.lean`, `Reduction.lean`)
+  - `upper-bound-lean/AuxCommon/` and `upper-bound-lean/Trace86/` (corresponding
+    analytic modules)
+derived from:
 
   Tejasvi Singh Tomar,
   "Upper and lower bounds for the Schur-Siegel-Smyth trace problem" (version 4),
   https://github.com/tejasvi/schur-siegel-smyth-trace-bounds-v4
   DOI: 10.5281/zenodo.23563971 (code) / 10.5281/zenodo.23563968 (paper),
-  licensed under the Apache License, Version 2.0.
+  code licensed under the Apache License, Version 2.0 (data/logs under CC BY 4.0;
+  this repository adapts only the Apache-2.0 Lean analytic modules, not Tomar's
+  data/certificate files).
 
 Modifications made in this repository:
-  - Ported the selected analytic bridge modules to Lean 4.36.0 (`module` /
-    `public import` / `@[expose] public section`) and `Mathlib v4.36.0`.
-  - Replaced the upstream quadratic certificate checker with independent
-    100-bit integer 1D Fast Multipole (M2M/M2L/L2L) real and complex
-    kernel certificate verifiers establishing:
-      * Lower bound: `C_86a >= 901112341/500000000 = 1.802224682` (`lower-bound-lean/`).
-      * Upper bound: `C_86a <= 1805479825440/1000000000000 = 1.80547982544` (`upper-bound-lean/`),
-        paired with a complete unconditional Lean 4.36.0 formalization of
-        Alexander Smith's existence theorem (arXiv:2111.12660).
+  - Ported the selected Apache-2.0 Lean analytic bridge modules to Lean 4.36.0
+    (`module` / `public import` / `@[expose] public section`) and Mathlib v4.36.0,
+    and removed unused upper-bound/legacy declarations from `lower-bound-lean/Trace86/Statement.lean`.
+  - Replaced the numerical certificate checker backend with scale-2^100 fixed-point
+    1D Fast Multipole (M2M/M2L/L2L) Lean 4.36.0 kernel verifiers and soundness proofs.
+
+2. Rational mesh nodes in `lower-bound-lean/` (CC BY 4.0):
+The 8,680 rational mesh nodes in `lower-bound-lean/Trace86/Cert/Data00..07.lean`
+are derived from:
+
+  David Niedbala Giraudin,
+  "The Schur-Siegel-Smyth trace problem: the lower bound 1.8022246",
+  Hexagon 2611.00275v1, https://hexagonmath.org/2611.00275v1
+  ancillary file `cert_SSS_1802224600.json`,
+  licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+The 17 auxiliary polynomial weights, piecewise-linear hat masses/heights/slopes,
+and 11,203-leaf FMM/panel certificate tables on that mesh were recomputed offline
+for the bound 901112341/500000000 = 1.802224682.

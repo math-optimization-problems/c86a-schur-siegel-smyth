@@ -1,18 +1,20 @@
 module
 
+/-
+Adapted from Tejasvi Singh Tomar's `schur-siegel-smyth-trace-bounds-v4` (Apache License, Version 2.0).
+Modified by G. Du, 2026, for Lean 4.36.0; see NOTICE for provenance and modifications.
+-/
+
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
 /-!
-# Certified Lower Bound for the Schur-Siegel-Smyth Trace Constant (`C_86a`)
+# Lower-Bound Statement for the Schur-Siegel-Smyth Trace Constant (`C_86a`)
 
-Challenge specification for `teorth/optimizationproblems` constant `86a` (the
-Schur-Siegel-Smyth trace constant `C_86`). For a totally positive algebraic
-integer `α` with minimal polynomial `P ∈ ℤ[X]`, `traceP P` is the sum of its
-conjugates. States the unconditional finiteness theorem for
-`TPTraceLe (901112341 / 500000000 - ε)` for every `ε > 0`, establishing
-`C_86 ≥ 901112341 / 500000000 = 1.802224682`.
+For a totally positive algebraic integer `α` with minimal polynomial `P ∈ ℤ[X]`
+(up to sign), `traceP P` is the sum of its conjugates (`teorth/optimizationproblems`
+constant `86a`).
 -/
 
 @[expose] public section
@@ -25,7 +27,8 @@ namespace AuxCommon
 noncomputable abbrev toC (P : ℤ[X]) : ℂ[X] :=
   P.map (Int.castRingHom ℂ)
 
-/-- `P` is a minimal polynomial of `α` over `ℤ`: irreducible, of positive degree, and vanishing at `α`. -/
+/-- An irreducible positive-degree integer polynomial vanishing at `α`.
+For integral `α`, it agrees with the monic minimal polynomial up to sign. -/
 def IsMinpolyZ (P : ℤ[X]) (α : ℂ) : Prop :=
   Irreducible P ∧ 0 < P.natDegree ∧ aeval α P = 0
 
@@ -47,7 +50,7 @@ noncomputable def traceP (P : ℤ[X]) : ℝ :=
 def TPTraceLe (B : ℝ) : Set ℂ :=
   {α | IsIntegral ℤ α ∧ ∃ P : ℤ[X], IsMinpolyZ P α ∧ AllRootsPos P ∧ traceP P ≤ B * P.natDegree}
 
-/-- Unconditional lower bound `C_86 ≥ 901112341 / 500000000 = 1.802224682`:
+/-- Lower bound `C_86a ≥ 901112341 / 500000000 = 1.802224682`:
 for every `ε > 0`, only finitely many totally positive algebraic integers `α`
 satisfy `tr(α) ≤ (901112341 / 500000000 - ε) * deg(α)`. -/
 theorem c86a_schur_siegel_smyth_lower_bound (ε : ℝ) (hε : 0 < ε) :

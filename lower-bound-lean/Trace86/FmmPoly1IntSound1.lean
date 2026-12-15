@@ -928,7 +928,7 @@ theorem ode_ftc_sound {D : ℕ} {a L : ℕ → ℝ} {ρA E : ℝ}
       simp [Finset.mem_range, show j + m < 2 * D + 1 by omega]
     rw [hLp, hAe, hAp, hprod, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun r _ => by dsimp only [eCoeff]; ring
-  -- Apply FTC on [0, u]!
+  -- Apply the fundamental theorem of calculus on [0, u].
   let H : ℝ → ℝ := fun s => fL s - Real.log (fA s)
   let G : ℝ → ℝ := fun s => (fL' s * fA s - fA' s) / fA s
   have hH0 : H 0 = 0 := by
@@ -969,7 +969,7 @@ theorem ode_ftc_sound {D : ℕ} {a L : ℕ → ℝ} {ρA E : ℝ}
   have hBint : IntervalIntegrable B volume 0 u := by
     refine (Continuous.intervalIntegrable ?_ 0 u)
     exact (cont_finset_sum _ _ fun r _ => (continuous_const.mul (continuous_abs.pow r))).div_const _
-  -- Bound |∫_0^u G t| <= ∫_0^|u| B s ds <= E / (1 - ρA)!
+  -- Bound |∫_0^u G t| <= ∫_0^|u| B s ds <= E / (1 - ρA).
   have hB_eval : ∀ s : ℝ, 0 ≤ s → s ≤ 1 →
       ∫ t in (0 : ℝ)..s, B t ≤ E / (1 - ρA) := by
     intro s hs0 hs1

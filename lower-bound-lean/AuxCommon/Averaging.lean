@@ -1,5 +1,10 @@
 module
 
+/-
+Adapted from Tejasvi Singh Tomar's `schur-siegel-smyth-trace-bounds-v4` (Apache License, Version 2.0).
+Modified by G. Du, 2026, for Lean 4.36.0; see NOTICE for provenance and modifications.
+-/
+
 public import AuxCommon.Resultant
 
 @[expose] public section
