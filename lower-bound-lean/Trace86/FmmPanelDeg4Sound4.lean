@@ -1116,13 +1116,13 @@ theorem checkLeafPanelDeg4Runs_sound {N : ℕ} {e G : ℕ → ℝ}
             rw [hCastH]
             convert Poly4LowerOn_add hp0 (Poly4LowerOn_add hP_hd hP_hk) using 1
             funext x; have hx := hsum x; linarith
-          -- Split off c4 term from pRuns so evalPolysLoop1Int_sound applies to the Poly3 prefix!
+          -- Split off c4 term from pRuns so evalPolysLoop1Int_sound applies to the Poly3 prefix.
           set Pnz : ℝ → Prop := fun x => ∀ i < polys.length, evalHighToLow (polys.getD i ([], ivZero)).1 x ≠ 0
           set pPolyOnly := evalPolysLoop1Int mP (Int.ofNat hPN) polys (ivZero, ivZero, ivZero, ivZero)
           have hp0_zero : Poly3LowerOn Pnz (fun _ => 0) ((mP : ℝ) / S) (((Int.ofNat hPN : Int) : ℝ) / S) (ivZero, ivZero, ivZero, ivZero) :=
             fun _ _ _ => ⟨0, 0, 0, 0, InIv_zero, InIv_zero, InIv_zero, InIv_zero, by ring_nf; exact le_refl _⟩
           have hpoly_only := evalPolysLoop1Int_sound (P := Pnz) polys ws _ _ hlen (fun _ h => h) hws hlog hp0_zero
-          --Wait: evalPolysLoop1Int is additive in accumulator: evalPolysLoop1Int mP hP polys acc = poly3Add acc (evalPolysLoop1Int ... 0)!
+          -- evalPolysLoop1Int is additive in the accumulator: evalPolysLoop1Int mP hP polys acc = poly3Add acc (evalPolysLoop1Int ... 0).
           have heval_add : ∀ (ps : List (List Int × Iv)) (acc : Poly3),
               evalPolysLoop1Int mP (Int.ofNat hPN) ps acc =
               poly3Add acc (evalPolysLoop1Int mP (Int.ofNat hPN) ps (ivZero, ivZero, ivZero, ivZero)) := by

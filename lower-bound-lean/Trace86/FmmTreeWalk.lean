@@ -12,6 +12,52 @@ open AuxCore
 
 abbrev TreeNode := NodeData × Nat × Nat
 
+def TD_M14 : Nat := 16384
+def TD_M15 : Nat := 32768
+def TD_M36 : Nat := 68719476736
+def TD_M99 : Nat := 633825300114114700748351602688
+def TD_M100 : Nat := 1267650600228229401496703205376
+def TD_M104 : Nat := 20282409603651670423947251286016
+def TD_M680 : Nat := 0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+def TD_M2720 : Nat := 0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+def TD_B98 : Int := 316912650057057350374175801344
+
+@[inline] def unpackTreeEvenIv (q : Nat) : Iv :=
+  let a := (Nat.mod q TD_M100); 
+  (Int.ofNat a, Int.ofNat (Nat.add a (Nat.mod (Nat.shiftRight q 100) TD_M36)))
+
+@[inline] def unpackTreeOddIv (q : Nat) : Iv :=
+  let lo := (Int.sub (Int.ofNat (Nat.mod q TD_M99)) TD_B98); 
+  (lo, Int.add lo (Int.ofNat (Nat.mod (Nat.shiftRight q 99) TD_M36)))
+
+def unpackTreeNode (w : Nat) : TreeNode :=
+  let q0 := (Nat.mod w TD_M680); 
+  let q1 := (Nat.mod (Nat.shiftRight w 680) TD_M680); 
+  let q2 := (Nat.mod (Nat.shiftRight w 1360) TD_M680); 
+  let q3 := (Nat.shiftRight w 2040); 
+  ((Nat.mod q0 TD_M14,
+    Nat.mod (Nat.shiftRight q0 14) TD_M14,
+    Int.ofNat (Nat.mod (Nat.shiftRight q0 58) TD_M104),
+    Int.ofNat (Nat.mod (Nat.shiftRight q0 162) TD_M104),
+    Int.ofNat (Nat.mod (Nat.shiftRight q0 266) TD_M100),
+    [unpackTreeEvenIv (Nat.shiftRight q0 366),
+     unpackTreeOddIv (Nat.shiftRight q0 502),
+     unpackTreeEvenIv q1,
+     unpackTreeOddIv (Nat.shiftRight q1 136),
+     unpackTreeEvenIv (Nat.shiftRight q1 271),
+     unpackTreeOddIv (Nat.shiftRight q1 407),
+     unpackTreeEvenIv q2,
+     unpackTreeOddIv (Nat.shiftRight q2 136),
+     unpackTreeEvenIv (Nat.shiftRight q2 271),
+     unpackTreeOddIv (Nat.shiftRight q2 407),
+     unpackTreeEvenIv q3,
+     unpackTreeOddIv (Nat.shiftRight q3 136),
+     unpackTreeEvenIv (Nat.shiftRight q3 271),
+     unpackTreeOddIv (Nat.shiftRight q3 407),
+     unpackTreeEvenIv (Nat.shiftRight q3 542)]),
+   Nat.mod (Nat.shiftRight q0 28) TD_M15,
+   Nat.mod (Nat.shiftRight q0 43) TD_M15)
+
 def isWellSep (mA hA mB hB : Int) : Bool :=
   decide (0 < (mA - mB).natAbs) && decide ((mA - mB).natAbs > 4 * (hA + hB).natAbs)
 

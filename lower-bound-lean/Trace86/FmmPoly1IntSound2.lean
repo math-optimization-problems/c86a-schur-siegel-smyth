@@ -429,7 +429,7 @@ private lemma pack15ODE_spec {xs : List ℤ} {p : ℕ} {sAs tAs : List ℕ}
     · rw [← hq13] at hb13 ⊢; exact biasODEWith_spec hb13
     · rw [← hq14] at hb14 ⊢; exact biasODEWith_spec hb14
 
--- Generic bridge from sumODEErr limb check to ode_ftc_sound hypothesis!
+-- Generic bridge from sumODEErr limb check to ode_ftc_sound hypothesis.
 private lemma conv_term_real_eq {D : ℕ} {Ltail aTail : List ℤ}
     (hLLen : Ltail.length = D) (hALen : aTail.length = D)
     {r : ℕ} (_hr : r < 2 * D + 1) :

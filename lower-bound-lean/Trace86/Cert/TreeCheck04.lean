@@ -8,16 +8,16 @@ namespace Trace86.Cert
 
 open Trace86.Fmm
 
-theorem treeCheck04_s00 : checkTreeRange 55 2172 = true := by decide +kernel
-theorem treeCheck04_s01 : checkTreeRange 55 2227 = true := by decide +kernel
-theorem treeCheck04_s02 : checkTreeRange 55 2282 = true := by decide +kernel
-theorem treeCheck04_s03 : checkTreeRange 55 2337 = true := by decide +kernel
-theorem treeCheck04_s04 : checkTreeRange 55 2392 = true := by decide +kernel
-theorem treeCheck04_s05 : checkTreeRange 55 2447 = true := by decide +kernel
-theorem treeCheck04_s06 : checkTreeRange 55 2502 = true := by decide +kernel
-theorem treeCheck04_s07 : checkTreeRange 55 2557 = true := by decide +kernel
-theorem treeCheck04_s08 : checkTreeRange 55 2612 = true := by decide +kernel
-theorem treeCheck04_s09 : checkTreeRange 48 2667 = true := by decide +kernel
+theorem treeCheck04_s00 : checkTreeRange 55 2172 = true := checkTreeRangeStrict_ok (by decide +kernel)
+theorem treeCheck04_s01 : checkTreeRange 55 2227 = true := checkTreeRangeStrict_ok (by decide +kernel)
+theorem treeCheck04_s02 : checkTreeRange 55 2282 = true := checkTreeRangeStrict_ok (by decide +kernel)
+theorem treeCheck04_s03 : checkTreeRange 55 2337 = true := checkTreeRangeStrict_ok (by decide +kernel)
+theorem treeCheck04_s04 : checkTreeRange 55 2392 = true := checkTreeRangeStrict_ok (by decide +kernel)
+theorem treeCheck04_s05 : checkTreeRange 55 2447 = true := checkTreeRangeStrict_ok (by decide +kernel)
+theorem treeCheck04_s06 : checkTreeRange 55 2502 = true := checkTreeRangeStrict_ok (by decide +kernel)
+theorem treeCheck04_s07 : checkTreeRange 55 2557 = true := checkTreeRangeStrict_ok (by decide +kernel)
+theorem treeCheck04_s08 : checkTreeRange 55 2612 = true := checkTreeRangeStrict_ok (by decide +kernel)
+theorem treeCheck04_s09 : checkTreeRange 48 2667 = true := checkTreeRangeStrict_ok (by decide +kernel)
 
 theorem treeCheck04_ok : checkTreeRange 543 2172 = true := by
   have h := treeCheck04_s09

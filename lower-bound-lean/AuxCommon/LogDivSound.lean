@@ -594,8 +594,9 @@ theorem logDiv_sound {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
     constructor <;> linarith [hhr1, hhr2, ht.1, ht.2, m1, m2]
 
 theorem logRatDiv2_eq (A B : ℕ) : logRatDiv2 A B = logRatDiv logS 2 A B := by
+  have hsh : ∀ n, Nat.shiftRight n 100 = Nat.div n logS := shiftRight100_eq
   unfold logRatDiv2 logRatDiv atanhDivGo atanhDivGo atanhDivGo
-  dsimp only
+  simp only [hsh]
   have h0 : 0 + (A - B) * logS / (A + B) / 1 = (A - B) * logS / (A + B) := by simp
   rw [h0]
   rfl
@@ -683,7 +684,7 @@ theorem logDivBiased_sound {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
     change ((x * y : ℕ) : ℝ) = _; push_cast; rfl
   have hsubC : ∀ (x y : ℕ), y ≤ x → ((Nat.sub x y : ℕ) : ℝ) = (x : ℝ) - (y : ℝ) := fun x y h => by
     change ((x - y : ℕ) : ℝ) = _; exact Nat.cast_sub h
-  unfold logDivBiased
+  rw [logDivBiased_eq_proj]
   cases hba : Nat.ble b a with
   | true =>
     dsimp only

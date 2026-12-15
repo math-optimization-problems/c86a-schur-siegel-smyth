@@ -38,7 +38,7 @@ def powCeilNat (r : Nat) : Nat → Nat → Nat
 def max1Nat (n : Nat) : Nat :=
   match Nat.beq n 0 with | true => 1 | false => n
 
--- Pure Ruffini-Horner synthetic division at m = mP / S (zero error-tracking overhead!).
+-- Pure Ruffini-Horner synthetic division at m = mP / S without per-step error tracking.
 -- Pascal bound: after p passes (1-indexed), entry j (0-indexed from leading coeff)
 -- has error <= (Nat.choose (j + p) p - 1) * M^j where M = max 1 (ceil(|mP|/S)).
 def hornerPureGo (mP : Int) : List Int → Int → List Int → Int × List Int

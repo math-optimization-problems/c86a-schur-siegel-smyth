@@ -1,7 +1,10 @@
 module
 
 public import Trace86.FmmTreeWalkFast
+public import Trace86.FmmStrictEnergyRec
+public import Trace86.FmmStrictPanel
 public import Trace86.Cert.Data
+public import Trace86.Cert.KSChunks
 public import Trace86.Cert.TreeData00
 public import Trace86.Cert.TreeData01
 public import Trace86.Cert.TreeData02
@@ -54,11 +57,13 @@ def getTree (id : Nat) : TreeNode :=
   | true =>
     let d := Nat.sub id N_INT
     let k := match Nat.ble N_SEGS d with | true => 0 | false => d
-    match getDataRec k, getDataRec (Nat.add k 1) with
-    | (k0, _, h0l, h0w, _, _), (k1, _, h1l, h1w, _, _) =>
-      let a := Int.ofNat (Nat.mul k0 72057594037927936)
-      let b := Int.ofNat (Nat.mul k1 72057594037927936)
-      (makeLeafNodeFast k a b (h0l, Int.add h0l (Int.ofNat h0w)) (h1l, Int.add h1l (Int.ofNat h1w)), 0, 0)
+    let r0 := getDataRec k
+    let r1 := getDataRec (Nat.add k 1)
+    let a := Int.ofNat (Nat.mul r0.1 72057594037927936)
+    let b := Int.ofNat (Nat.mul r1.1 72057594037927936)
+    let h := (b - a) / 2
+    let c := computeLeafMomentsFast a b (r0.2.2.1, Int.add r0.2.2.1 (Int.ofNat r0.2.2.2.1)) (r1.2.2.1, Int.add r1.2.2.1 (Int.ofNat r1.2.2.2.1))
+    ((k, Nat.add k 1, Int.add a h, h, (c.2.2.headD ivZero).2, c.2.2), 0, 0)
 
 def checkTreeRange : Nat → Nat → Bool
   | 0, _ => true
@@ -84,5 +89,74 @@ theorem checkTreeRange_append : ∀ (n1 n2 i0 : Nat),
       have h2' : checkTreeRange n2 (Nat.add i0 1 + n1) = true := by
         rw [show Nat.add i0 1 + n1 = i0 + (n1 + 1) by change (i0 + 1) + n1 = i0 + (n1 + 1); omega]; exact h2
       exact ih n2 (Nat.add i0 1) h1 h2'
+
+
+def checkTreeRangeStrict : Nat → Nat → Bool
+  | 0, _ => true
+  | n + 1, i =>
+    let tr := getTree i
+    let nd := tr.1
+    match Nat.ble nd.2.2.1.natAbs (Nat.mul 8 S) &&
+          checkInternalNodeStrict getKnot nd (getTree tr.2.1).1 (getTree tr.2.2).1 with
+    | true => checkTreeRangeStrict n (Nat.add i 1)
+    | false => false
+
+theorem checkTreeRangeStrict_eq : ∀ n i, checkTreeRangeStrict n i = checkTreeRange n i
+  | 0, _ => rfl
+  | n + 1, i => by
+    unfold checkTreeRangeStrict checkTreeRange
+    cases getTree i with | mk nd ch =>
+    cases ch with | mk lc rc =>
+    dsimp only
+    rw [checkInternalNodeStrict_eq]
+    cases Nat.ble nd.2.2.1.natAbs (Nat.mul 8 S) &&
+          checkInternalNodeFast getKnot nd (getTree lc).1 (getTree rc).1 with
+    | true => exact checkTreeRangeStrict_eq n (Nat.add i 1)
+    | false => rfl
+
+theorem checkTreeRangeStrict_ok {n i : Nat} (h : checkTreeRangeStrict n i = true) :
+    checkTreeRange n i = true := by
+  rwa [← checkTreeRangeStrict_eq]
+
+def getHeightStrict (k : Nat) : Iv :=
+  match getDataRec k with
+  | (_, _, h0l, h0w, _, _) => (h0l, Int.add h0l (Int.ofNat h0w))
+
+theorem getHeightStrict_eq : getHeightStrict = getHeight := by
+  funext k; unfold getHeightStrict getHeight; cases getDataRec k; rfl
+
+def getKSStrict (k : Nat) : Int × Iv :=
+  match getDataRec k with
+  | (kn, _, _, _, sl, sw) => (Int.mul (Int.ofNat kn) SHIFT_D_MUL, (sl, Int.add sl (Int.ofNat sw)))
+
+theorem getKSStrict_eq : getKSStrict = getKS := by
+  funext k; unfold getKSStrict getKS; cases getDataRec k; rfl
+
+theorem panelTreeCert_ok {polys : List (List Int × Iv)} {cBase : Iv} {fuel : Nat}
+    {mP hP : Int} {L : LocalPoly} {active cmds : List Nat}
+    (h : verifyPanelTreeChunked getTree getKSStrict getKSChunk getHeightStrict polys cBase N_SEGS fuel mP hP L active cmds = (true, [])) :
+    verifyPanelTreeFast getTree getKS getHeight polys cBase N_SEGS fuel mP hP L active cmds = (true, []) := by
+  rw [getKSStrict_eq, getHeightStrict_eq] at h
+  exact panelTreeChunked_ok getKSChunk_ok (Nat.le_refl 8679) h
+
+theorem energyDiagCert_ok {fuel idA : Nat} {C : Int}
+    (h : checkEnergyRes (evalEnergyDiagRecStrict getTree getDataRec SHIFT_D_MUL fuel idA) C = true) :
+    let r := evalEnergyDiagFast getTree getKnot getHeight getSlope fuel idA
+    r.1 = true ∧ C ≤ r.2.1 := by
+  have heq : evalEnergyDiagRecStrict getTree getDataRec SHIFT_D_MUL fuel idA =
+      evalEnergyDiagFast getTree getKnot getHeight getSlope fuel idA :=
+    evalEnergyDiagRecStrict_eq getTree getDataRec SHIFT_D_MUL fuel idA
+  rw [heq] at h
+  exact energy_of_check h
+
+theorem energyOffdiagCert_ok {fuel idA idB : Nat} {C : Int}
+    (h : checkEnergyRes (evalEnergyOffdiagRecStrict getTree getDataRec SHIFT_D_MUL fuel idA idB) C = true) :
+    let r := evalEnergyOffdiagFast getTree getKnot getHeight getSlope fuel idA idB
+    r.1 = true ∧ C ≤ r.2.1 := by
+  have heq : evalEnergyOffdiagRecStrict getTree getDataRec SHIFT_D_MUL fuel idA idB =
+      evalEnergyOffdiagFast getTree getKnot getHeight getSlope fuel idA idB :=
+    evalEnergyOffdiagRecStrict_eq getTree getDataRec SHIFT_D_MUL fuel idA idB
+  rw [heq] at h
+  exact energy_of_check h
 
 end Trace86.Cert

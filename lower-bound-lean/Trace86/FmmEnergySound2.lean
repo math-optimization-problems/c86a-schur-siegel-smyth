@@ -753,8 +753,18 @@ theorem evalM2LEnergy_sound {N : ℕ} {e G : ℕ → ℝ} {getKnot : Nat → Int
     unfold evalM2LAcc
     cases hkr : kronConvBinomOpt _ _ with
     | none =>
-      convert hser using 1
-      dsimp [T]; congr 1; ring
+      dsimp only
+      have heq : T =
+          Real.log |d| * (blockNormMoment e G A.1 A.2.1 mA hA_r 0 * blockNormMoment e G B.1 B.2.1 mB hB_r 0) +
+          ∑ j ∈ Finset.range P_ORD, (-1 : ℝ) ^ (1 + j - 1) / ((1 + j : ℕ) : ℝ) *
+            ∑ r ∈ Finset.range (1 + j + 1), ((Nat.choose (1 + j) r : ℕ) : ℝ) *
+              ((α ^ r * blockNormMoment e G A.1 A.2.1 mA hA_r r) *
+               (β ^ (1 + j - r) * blockNormMoment e G B.1 B.2.1 mB hB_r (1 + j - r))) :=
+        congrArg₂ (· + ·) (by ring) (Finset.sum_congr rfl fun k _ => by
+          have h1 : 1 + k - 1 = k := by omega
+          have h2 : 1 + k = k + 1 := by omega
+          rw [h1, h2])
+      rw [heq]; exact hser
     | some cs =>
       have hP14 : P_ORD = 14 := rfl
       obtain ⟨hcsLen, hcs⟩ := kronConvBinomOpt_spec haM_len hbM_len
@@ -772,9 +782,18 @@ theorem evalM2LEnergy_sound {N : ℕ} {e G : ℕ → ℝ} {getKnot : Nat → Int
           | cons _ _ =>
             have h1 := hcs (1 + i) (by rw [htailLen] at hi; omega)
             rw [hcs'] at h1; simpa [Nat.add_comm 1 i] using h1)
-      convert hsum using 1
-      rw [htailLen]; dsimp [T]; congr 1
-      ring
+      dsimp only; rw [htailLen] at hsum
+      have heq : T =
+          Real.log |d| * (blockNormMoment e G A.1 A.2.1 mA hA_r 0 * blockNormMoment e G B.1 B.2.1 mB hB_r 0) +
+          ∑ j ∈ Finset.range P_ORD, (-1 : ℝ) ^ (1 + j - 1) / ((1 + j : ℕ) : ℝ) *
+            ∑ r ∈ Finset.range (1 + j + 1), ((Nat.choose (1 + j) r : ℕ) : ℝ) *
+              ((α ^ r * blockNormMoment e G A.1 A.2.1 mA hA_r r) *
+               (β ^ (1 + j - r) * blockNormMoment e G B.1 B.2.1 mB hB_r (1 + j - r))) :=
+        congrArg₂ (· + ·) (by ring) (Finset.sum_congr rfl fun k _ => by
+          have h1 : 1 + k - 1 = k := by omega
+          have h2 : 1 + k = k + 1 := by omega
+          rw [h1, h2])
+      rw [heq]; exact hsum
   set rhoHi := cdiv ((A.2.2.2.1 + B.2.2.2.1) * SI) (A.2.2.1 - B.2.2.1).natAbs
   have hrhoHi : (S : ℝ) * ρ ≤ (rhoHi : ℝ) := by
     have heq : (S : ℝ) * ρ = (((A.2.2.2.1 + B.2.2.2.1) * SI : Int) : ℝ) / ((A.2.2.1 - B.2.2.1).natAbs : ℝ) := by

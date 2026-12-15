@@ -245,12 +245,31 @@ theorem leafNode_valid {k : ℕ} (hk : k < N_SEGS) :
     (getKnot_sub_even k)
     (certDataValid.2.2.2.2.2.2.1 k hk.le) (certDataValid.2.2.2.2.2.2.1 (k + 1) hk)
 
+private lemma makeLeafNodeFast_lazy (k : ℕ) (a b : ℤ) (u v : Iv) :
+    (let h := (b - a) / 2
+     let c := computeLeafMomentsFast a b u v
+     (k, Nat.add k 1, Int.add a h, h, (c.2.2.headD ivZero).2, c.2.2)) =
+    makeLeafNodeFast k a b u v := by
+  unfold makeLeafNodeFast computeLeafMomentsFast
+  dsimp only
+  cases (b - a) / 2 with
+  | ofNat hN =>
+    cases ivMulNatPos hN (ivAdd u v) with | mk _ _ =>
+    cases ivMulNatPos hN (ivSub v u) with | mk _ _ =>
+    rfl
+  | negSucc n =>
+    cases ivMul (Int.negSucc n, Int.negSucc n) (ivAdd u v) with | mk _ _ =>
+    cases ivMul (Int.negSucc n, Int.negSucc n) (ivSub v u) with | mk _ _ =>
+    rfl
+
 private def leafBody (k : ℕ) : TreeNode :=
-  match getDataRec k, getDataRec (Nat.add k 1) with
-  | (k0, _, h0l, h0w, _, _), (k1, _, h1l, h1w, _, _) =>
-    let a := Int.ofNat (Nat.mul k0 72057594037927936)
-    let b := Int.ofNat (Nat.mul k1 72057594037927936)
-    (makeLeafNodeFast k a b (h0l, Int.add h0l (Int.ofNat h0w)) (h1l, Int.add h1l (Int.ofNat h1w)), 0, 0)
+  let r0 := getDataRec k
+  let r1 := getDataRec (Nat.add k 1)
+  let a := Int.ofNat (Nat.mul r0.1 72057594037927936)
+  let b := Int.ofNat (Nat.mul r1.1 72057594037927936)
+  let h := (b - a) / 2
+  let c := computeLeafMomentsFast a b (r0.2.2.1, Int.add r0.2.2.1 (Int.ofNat r0.2.2.2.1)) (r1.2.2.1, Int.add r1.2.2.1 (Int.ofNat r1.2.2.2.1))
+  ((k, Nat.add k 1, Int.add a h, h, (c.2.2.headD ivZero).2, c.2.2), 0, 0)
 
 private lemma leafRec_eq (k : ℕ) :
     leafBody k =
@@ -263,7 +282,8 @@ private lemma leafRec_eq (k : ℕ) :
   generalize getDataRec (k + 1) = r1
   rcases r0 with ⟨k0, m0, h0l, h0w, s0, sw0⟩
   rcases r1 with ⟨k1, m1, h1l, h1w, s1, sw1⟩
-  rfl
+  dsimp only
+  exact congrArg (fun x => (x, 0, 0)) (makeLeafNodeFast_lazy k _ _ _ _)
 
 private lemma makeLeafNodeFast_bounds (k : ℕ) (a b : ℤ) (u v : Iv) :
     (makeLeafNodeFast k a b u v).1 = k ∧ (makeLeafNodeFast k a b u v).2.1 = k + 1 := ⟨rfl, rfl⟩
@@ -284,11 +304,13 @@ private lemma getTree_leaf_core (u : TreeNode) (d : ℕ) (g : ℕ → Bool)
        | true =>
          let d' := d
          let k' := match g d' with | true => 0 | false => d'
-         match getDataRec k', getDataRec (Nat.add k' 1) with
-         | (k0, _, h0l, h0w, _, _), (k1, _, h1l, h1w, _, _) =>
-           let a := Int.ofNat (Nat.mul k0 72057594037927936)
-           let b := Int.ofNat (Nat.mul k1 72057594037927936)
-           (makeLeafNodeFast k' a b (h0l, Int.add h0l (Int.ofNat h0w)) (h1l, Int.add h1l (Int.ofNat h1w)), 0, 0)) =
+         let r0 := getDataRec k'
+         let r1 := getDataRec (Nat.add k' 1)
+         let a := Int.ofNat (Nat.mul r0.1 72057594037927936)
+         let b := Int.ofNat (Nat.mul r1.1 72057594037927936)
+         let h := (b - a) / 2
+         let c := computeLeafMomentsFast a b (r0.2.2.1, Int.add r0.2.2.1 (Int.ofNat r0.2.2.2.1)) (r1.2.2.1, Int.add r1.2.2.1 (Int.ofNat r1.2.2.2.1))
+         ((k', Nat.add k' 1, Int.add a h, h, (c.2.2.headD ivZero).2, c.2.2), 0, 0)) =
       (makeLeafNodeFast k (getKnot k) (getKnot (k + 1)) (getHeight k) (getHeight (k + 1)), 0, 0) := by
   change ∃ k < N_SEGS, (let k' := match g d with | true => 0 | false => d; leafBody k') = _
   rcases Bool.eq_false_or_eq_true (g d) with hgd | hgd

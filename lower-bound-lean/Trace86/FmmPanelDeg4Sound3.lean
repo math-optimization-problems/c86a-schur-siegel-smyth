@@ -49,7 +49,146 @@ private lemma int_abs_sign4 (z : Int) :
     refine ⟨rfl, heq, ?_⟩
     rw [heq, abs_neg, abs_of_nonneg (by positivity)]
 
-set_option maxHeartbeats 800000 in
+private lemma hdFactStep4_err234
+    {w w0 t0 h : ℝ} {wNeg negT : Bool} {wLo dW hPN at0 : ℕ}
+    (hh0 : 0 < h) (hhLe : h ≤ 1 / 2) (hdefH : h = (hPN : ℝ) / S)
+    (hdefW0 : w0 = (if wNeg then (-1 : ℝ) else 1) * ((wLo : ℝ) / S))
+    (hhHalf : 2 * hPN ≤ S) (hatPos : 0 < at0) (ht_gt : h < |t0|)
+    (hdwBnd : |w - w0| ≤ (dW : ℝ) / S)
+    (htSign : t0 = (if negT then -((at0 : ℝ) / S) else (at0 : ℝ) / S))
+    (htAbs : |t0| = (at0 : ℝ) / S) :
+    let sgn0 := Bool.xor wNeg negT
+    let q2 := Nat.div (Nat.mul S wLo) at0
+    let at2 := Nat.mul at0 at0
+    let q3 := Nat.div (Nat.mul SP2 wLo) at2
+    let q4 := Nat.div (Nat.mul SP3 wLo) (Nat.mul at2 at0)
+    |(S : ℝ) * (w * (h ^ 2 / (2 * t0))) -
+        (hPN : ℝ) ^ 2 * ((if sgn0 then (-1 : ℝ) else 1) * (q2 : ℝ)) / (SP2_2 : ℝ)| ≤ (dW : ℝ) + 1 / 4 ∧
+    |(S : ℝ) * (w * (h ^ 3 / (6 * t0 ^ 2))) -
+        (hPN : ℝ) ^ 3 * ((if wNeg then (-1 : ℝ) else 1) * (q3 : ℝ)) / (SP3_6 : ℝ)| ≤ (dW : ℝ) + 1 / 4 ∧
+    |(S : ℝ) * (w * (h ^ 4 / (12 * t0 ^ 3))) -
+        (hPN : ℝ) ^ 4 * ((if sgn0 then (-1 : ℝ) else 1) * (q4 : ℝ)) / (SP4_12 : ℝ)| ≤ (dW : ℝ) + 1 / 4 := by
+  dsimp only
+  have hsp := sp5_eqs
+  set sw : ℝ := if wNeg then -1 else 1
+  set sgn0 := Bool.xor wNeg negT
+  set q2 := Nat.div (Nat.mul S wLo) at0
+  set at2 := Nat.mul at0 at0
+  set q3 := Nat.div (Nat.mul SP2 wLo) at2
+  set q4 := Nat.div (Nat.mul SP3 wLo) (Nat.mul at2 at0)
+  have hsgn0 : (if sgn0 then (-1 : ℝ) else 1) = sw * (if negT then -1 else 1) := by cases wNeg <;> cases negT <;> simp [sgn0, sw]
+  have ht0Eq : t0 = (if negT then (-1 : ℝ) else 1) * ((at0 : ℝ) / S) := by cases negT <;> simpa using htSign
+  have hinv_t0 : 1 / t0 = (if negT then (-1 : ℝ) else 1) * ((S : ℝ) / (at0 : ℝ)) := by rw [ht0Eq]; cases negT <;> simp
+  have hat2Pos : 0 < at2 := Nat.mul_pos hatPos hatPos
+  have hat3Pos : 0 < Nat.mul at2 at0 := Nat.mul_pos hat2Pos hatPos
+  have hq2Err := nat_div_err4 (a := Nat.mul S wLo) hatPos
+  have hq3Err := nat_div_err4 (a := Nat.mul SP2 wLo) hat2Pos
+  have hq4Err := nat_div_err4 (a := Nat.mul SP3 wLo) hat3Pos
+  have h2hS : (hPN : ℝ) ≤ (S : ℝ) / 2 := by linarith [show (2 : ℝ) * (hPN : ℝ) ≤ (S : ℝ) by exact_mod_cast hhHalf]
+  refine ⟨?_, ?_, ?_⟩
+  · have hX2 : (S : ℝ) * (w0 * (h ^ 2 / (2 * t0))) =
+        (hPN : ℝ) ^ 2 * ((if sgn0 then (-1 : ℝ) else 1) * (((Nat.mul S wLo : ℕ) : ℝ) / (at0 : ℝ))) / (SP2_2 : ℝ) := by
+      rw [hsgn0, hsp.2.2.2.2.1]; simp only [Nat.mul_eq]; push_cast
+      rw [show h ^ 2 / (2 * t0) = ((hPN : ℝ) / S) ^ 2 / 2 * (1 / t0) by rw [hdefH]; ring, hinv_t0, hdefW0]
+      dsimp [sw]; field_simp [Sr_pos.ne', (show (at0 : ℝ) ≠ 0 by exact_mod_cast hatPos.ne')]
+    have hdecomp : (S : ℝ) * (w * (h ^ 2 / (2 * t0))) - (hPN : ℝ) ^ 2 * ((if sgn0 then (-1 : ℝ) else 1) * (q2 : ℝ)) / (SP2_2 : ℝ) =
+        (S : ℝ) * ((w - w0) * (h ^ 2 / (2 * t0))) +
+        (hPN : ℝ) ^ 2 * (if sgn0 then (-1 : ℝ) else 1) * ((((Nat.mul S wLo : ℕ) : ℝ) / (at0 : ℝ)) - (q2 : ℝ)) / (SP2_2 : ℝ) := by
+      rw [show (S : ℝ) * (w * (h ^ 2 / (2 * t0))) = (S : ℝ) * ((w - w0) * (h ^ 2 / (2 * t0))) + (S : ℝ) * (w0 * (h ^ 2 / (2 * t0))) by ring, hX2]; ring
+    rw [hdecomp]
+    have ha1 : |(S : ℝ) * ((w - w0) * (h ^ 2 / (2 * t0)))| ≤ (dW : ℝ) := by
+      rw [abs_mul, abs_mul, abs_of_pos Sr_pos, abs_div, abs_pow, abs_of_pos hh0, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+      have h1 : (S : ℝ) * |w - w0| ≤ (dW : ℝ) := by rw [← le_div_iff₀' Sr_pos]; exact hdwBnd
+      have h2 : h ^ 2 / (2 * |t0|) ≤ 1 := by rw [div_le_one (by linarith only [hh0, ht_gt])]; nlinarith only [ht_gt, hh0, hhLe]
+      rw [show (S : ℝ) * (|w - w0| * (h ^ 2 / (2 * |t0|))) = ((S : ℝ) * |w - w0|) * (h ^ 2 / (2 * |t0|)) by ring]
+      exact (mul_le_mul h1 h2 (div_nonneg (sq_nonneg h) (by linarith only [hh0, ht_gt])) (Nat.cast_nonneg _)).trans (by linarith)
+    have ha2 : |(hPN : ℝ) ^ 2 * (if sgn0 then (-1 : ℝ) else 1) * ((((Nat.mul S wLo : ℕ) : ℝ) / (at0 : ℝ)) - (q2 : ℝ)) / (SP2_2 : ℝ)| ≤ 1 / 4 := by
+      have hsabs : |(if sgn0 then (-1 : ℝ) else 1)| = 1 := by cases sgn0 <;> simp
+      have hdenPos : (0 : ℝ) < (SP2_2 : ℝ) := Nat.cast_pos.mpr hsp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+      rw [abs_div, abs_of_pos hdenPos, abs_mul, abs_mul, hsabs, mul_one, abs_of_nonneg (sq_nonneg _)]
+      have hqabs : |((Nat.mul S wLo : ℕ) : ℝ) / (at0 : ℝ) - (q2 : ℝ)| ≤ 1 := abs_le.mpr ⟨by linarith only [hq2Err.1], hq2Err.2⟩
+      have hfrac : (hPN : ℝ) ^ 2 / (SP2_2 : ℝ) ≤ 1 / 4 := by
+        rw [hsp.2.2.2.2.1, div_le_div_iff₀ (mul_pos (by norm_num) (pow_pos Sr_pos 2)) (by norm_num)]
+        have hleS : (hPN : ℝ) ≤ (S : ℝ) / 2 := by linarith only [h2hS]
+        have h2le : (hPN : ℝ) ^ 2 ≤ ((S : ℝ) / 2) ^ 2 := pow_le_pow_left₀ (Nat.cast_nonneg _) hleS 2
+        nlinarith only [h2le, pow_pos Sr_pos 2]
+      have hstep : (hPN : ℝ) ^ 2 * |((Nat.mul S wLo : ℕ) : ℝ) / (at0 : ℝ) - (q2 : ℝ)| / (SP2_2 : ℝ) ≤ (hPN : ℝ) ^ 2 / (SP2_2 : ℝ) := by
+        rw [mul_div_right_comm]; exact mul_le_of_le_one_right (div_nonneg (sq_nonneg _) hdenPos.le) hqabs
+      linarith only [hstep, hfrac]
+    exact (abs_add_le _ _).trans (by linarith only [ha1, ha2])
+  · have hX3 : (S : ℝ) * (w0 * (h ^ 3 / (6 * t0 ^ 2))) =
+        (hPN : ℝ) ^ 3 * (sw * (((Nat.mul SP2 wLo : ℕ) : ℝ) / (at2 : ℝ))) / (SP3_6 : ℝ) := by
+      rw [hsp.2.2.2.2.2.1]; simp only [at2, Nat.mul_eq]; push_cast; rw [hsp.1]
+      rw [← sq_abs t0, htAbs, hdefW0, hdefH]; dsimp [sw]
+      field_simp [Sr_pos.ne', (show (at0 : ℝ) ≠ 0 by exact_mod_cast hatPos.ne')]
+    have hdecomp : (S : ℝ) * (w * (h ^ 3 / (6 * t0 ^ 2))) - (hPN : ℝ) ^ 3 * (sw * (q3 : ℝ)) / (SP3_6 : ℝ) =
+        (S : ℝ) * ((w - w0) * (h ^ 3 / (6 * t0 ^ 2))) +
+        (hPN : ℝ) ^ 3 * sw * ((((Nat.mul SP2 wLo : ℕ) : ℝ) / (at2 : ℝ)) - (q3 : ℝ)) / (SP3_6 : ℝ) := by
+      rw [show (S : ℝ) * (w * (h ^ 3 / (6 * t0 ^ 2))) = (S : ℝ) * ((w - w0) * (h ^ 3 / (6 * t0 ^ 2))) + (S : ℝ) * (w0 * (h ^ 3 / (6 * t0 ^ 2))) by ring, hX3]; ring
+    rw [hdecomp]
+    have ha1 : |(S : ℝ) * ((w - w0) * (h ^ 3 / (6 * t0 ^ 2)))| ≤ (dW : ℝ) := by
+      rw [abs_mul, abs_mul, abs_of_pos Sr_pos, abs_div, abs_pow, abs_of_pos hh0, abs_mul,
+          abs_of_pos (by norm_num : (0 : ℝ) < 6), abs_of_nonneg (sq_nonneg t0)]
+      have h1 : (S : ℝ) * |w - w0| ≤ (dW : ℝ) := by rw [← le_div_iff₀' Sr_pos]; exact hdwBnd
+      have h2 : h ^ 3 / (6 * t0 ^ 2) ≤ 1 := by
+        have ht2 : h ^ 2 < t0 ^ 2 := by rw [← sq_abs t0]; nlinarith only [ht_gt, hh0]
+        rw [div_le_one (by nlinarith only [ht2, hh0])]; nlinarith only [ht2, hh0, hhLe]
+      rw [show (S : ℝ) * (|w - w0| * (h ^ 3 / (6 * t0 ^ 2))) = ((S : ℝ) * |w - w0|) * (h ^ 3 / (6 * t0 ^ 2)) by ring]
+      exact (mul_le_mul h1 h2 (div_nonneg (pow_nonneg hh0.le 3) (by positivity)) (Nat.cast_nonneg _)).trans (by linarith)
+    have ha2 : |(hPN : ℝ) ^ 3 * sw * ((((Nat.mul SP2 wLo : ℕ) : ℝ) / (at2 : ℝ)) - (q3 : ℝ)) / (SP3_6 : ℝ)| ≤ 1 / 4 := by
+      have hsabs : |sw| = 1 := by cases wNeg <;> simp [sw]
+      have hdenPos : (0 : ℝ) < (SP3_6 : ℝ) := Nat.cast_pos.mpr hsp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+      rw [abs_div, abs_of_pos hdenPos, abs_mul, abs_mul, hsabs, mul_one, abs_of_nonneg (pow_nonneg (Nat.cast_nonneg _) 3)]
+      have hqabs : |((Nat.mul SP2 wLo : ℕ) : ℝ) / (at2 : ℝ) - (q3 : ℝ)| ≤ 1 := by dsimp only [q3]; exact abs_le.mpr ⟨by linarith only [hq3Err.1], hq3Err.2⟩
+      have hfrac : (hPN : ℝ) ^ 3 / (SP3_6 : ℝ) ≤ 1 / 4 := by
+        rw [hsp.2.2.2.2.2.1]
+        have hleS : (hPN : ℝ) ≤ (S : ℝ) := by exact_mod_cast (show hPN ≤ S by omega)
+        have h3le : (hPN : ℝ) ^ 3 ≤ (S : ℝ) ^ 3 := pow_le_pow_left₀ (Nat.cast_nonneg _) hleS 3
+        rw [div_le_div_iff₀ (mul_pos (by norm_num) (pow_pos Sr_pos 3)) (by norm_num)]; linarith only [h3le, pow_pos Sr_pos 3]
+      have hstep : (hPN : ℝ) ^ 3 * |((Nat.mul SP2 wLo : ℕ) : ℝ) / (at2 : ℝ) - (q3 : ℝ)| / (SP3_6 : ℝ) ≤ (hPN : ℝ) ^ 3 / (SP3_6 : ℝ) := by
+        rw [mul_div_right_comm]; exact mul_le_of_le_one_right (div_nonneg (pow_nonneg (Nat.cast_nonneg _) 3) hdenPos.le) hqabs
+      linarith only [hstep, hfrac]
+    exact (abs_add_le _ _).trans (by linarith only [ha1, ha2])
+  · have hX4 : (S : ℝ) * (w0 * (h ^ 4 / (12 * t0 ^ 3))) =
+        (hPN : ℝ) ^ 4 * ((if sgn0 then (-1 : ℝ) else 1) * (((Nat.mul SP3 wLo : ℕ) : ℝ) / ((Nat.mul at2 at0 : ℕ) : ℝ))) / (SP4_12 : ℝ) := by
+      rw [hsgn0, hsp.2.2.2.2.2.2.1]; simp only [at2, Nat.mul_eq]; push_cast; rw [hsp.2.1]
+      have ht3 : t0 ^ 3 = (if negT then (-1 : ℝ) else 1) * ((at0 : ℝ) / S) ^ 3 := by
+        rw [ht0Eq, mul_pow]; cases negT <;> norm_num
+      rw [ht3, hdefW0, hdefH]; dsimp [sw]
+      cases wNeg <;> cases negT <;> (simp; field_simp [Sr_pos.ne', (show (at0 : ℝ) ≠ 0 by exact_mod_cast hatPos.ne')])
+    have hdecomp : (S : ℝ) * (w * (h ^ 4 / (12 * t0 ^ 3))) - (hPN : ℝ) ^ 4 * ((if sgn0 then (-1 : ℝ) else 1) * (q4 : ℝ)) / (SP4_12 : ℝ) =
+        (S : ℝ) * ((w - w0) * (h ^ 4 / (12 * t0 ^ 3))) +
+        (hPN : ℝ) ^ 4 * (if sgn0 then (-1 : ℝ) else 1) * ((((Nat.mul SP3 wLo : ℕ) : ℝ) / ((Nat.mul at2 at0 : ℕ) : ℝ)) - (q4 : ℝ)) / (SP4_12 : ℝ) := by
+      rw [show (S : ℝ) * (w * (h ^ 4 / (12 * t0 ^ 3))) = (S : ℝ) * ((w - w0) * (h ^ 4 / (12 * t0 ^ 3))) + (S : ℝ) * (w0 * (h ^ 4 / (12 * t0 ^ 3))) by ring, hX4]; ring
+    rw [hdecomp]
+    have ha1 : |(S : ℝ) * ((w - w0) * (h ^ 4 / (12 * t0 ^ 3)))| ≤ (dW : ℝ) := by
+      rw [abs_mul, abs_mul, abs_of_pos Sr_pos, abs_div, abs_pow, abs_of_pos hh0, abs_mul,
+          abs_of_pos (by norm_num : (0 : ℝ) < 12), abs_pow]
+      have h1 : (S : ℝ) * |w - w0| ≤ (dW : ℝ) := by rw [← le_div_iff₀' Sr_pos]; exact hdwBnd
+      have h2 : h ^ 4 / (12 * |t0| ^ 3) ≤ 1 := by
+        have ht0Pos : 0 < |t0| := lt_trans hh0 ht_gt
+        have ht3 : h ^ 3 < |t0| ^ 3 := pow_lt_pow_left₀ ht_gt hh0.le (by norm_num)
+        have h3pos : 0 < 12 * |t0| ^ 3 := by positivity
+        rw [div_le_one h3pos]
+        have : h ^ 4 = h * h ^ 3 := by ring
+        have h03 : 0 ≤ h ^ 3 := pow_nonneg hh0.le 3
+        nlinarith only [ht3, hh0, hhLe, this, h03]
+      rw [show (S : ℝ) * (|w - w0| * (h ^ 4 / (12 * |t0| ^ 3))) = ((S : ℝ) * |w - w0|) * (h ^ 4 / (12 * |t0| ^ 3)) by ring]
+      exact (mul_le_mul h1 h2 (by positivity) (Nat.cast_nonneg _)).trans (by linarith)
+    have ha2 : |(hPN : ℝ) ^ 4 * (if sgn0 then (-1 : ℝ) else 1) * ((((Nat.mul SP3 wLo : ℕ) : ℝ) / ((Nat.mul at2 at0 : ℕ) : ℝ)) - (q4 : ℝ)) / (SP4_12 : ℝ)| ≤ 1 / 4 := by
+      have hsabs : |(if sgn0 then (-1 : ℝ) else 1)| = 1 := by cases sgn0 <;> simp
+      have hdenPos : (0 : ℝ) < (SP4_12 : ℝ) := Nat.cast_pos.mpr hsp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+      rw [abs_div, abs_of_pos hdenPos, abs_mul, abs_mul, hsabs, mul_one, abs_of_nonneg (pow_nonneg (Nat.cast_nonneg _) 4)]
+      have hqabs : |((Nat.mul SP3 wLo : ℕ) : ℝ) / ((Nat.mul at2 at0 : ℕ) : ℝ) - (q4 : ℝ)| ≤ 1 := by dsimp only [q4]; exact abs_le.mpr ⟨by linarith only [hq4Err.1], hq4Err.2⟩
+      have hfrac : (hPN : ℝ) ^ 4 / (SP4_12 : ℝ) ≤ 1 / 4 := by
+        rw [hsp.2.2.2.2.2.2.1]; have hleS : (hPN : ℝ) ≤ (S : ℝ) := by exact_mod_cast (show hPN ≤ S by omega)
+        have h4le : (hPN : ℝ) ^ 4 ≤ (S : ℝ) ^ 4 := pow_le_pow_left₀ (Nat.cast_nonneg _) hleS 4
+        rw [div_le_div_iff₀ (mul_pos (by norm_num) (pow_pos Sr_pos 4)) (by norm_num)]; linarith only [h4le, pow_pos Sr_pos 4]
+      have hstep : (hPN : ℝ) ^ 4 * |((Nat.mul SP3 wLo : ℕ) : ℝ) / ((Nat.mul at2 at0 : ℕ) : ℝ) - (q4 : ℝ)| / (SP4_12 : ℝ) ≤ (hPN : ℝ) ^ 4 / (SP4_12 : ℝ) := by
+        rw [mul_div_right_comm]; exact mul_le_of_le_one_right (div_nonneg (pow_nonneg (Nat.cast_nonneg _) 4) hdenPos.le) hqabs
+      linarith only [hstep, hfrac]
+    exact (abs_add_le _ _).trans (by linarith only [ha1, ha2])
+
 theorem hdFactStep4_sound {fAcc : ℝ → ℝ} {acc : HdAcc4} {w : ℝ} {wNeg : Bool} {wLo wHi : ℕ}
     {eS mP : Int} {hPN : ℕ}
     (hacc : HdAcc4Valid fAcc ((mP : ℝ) / S) hPN acc)
@@ -116,21 +255,22 @@ theorem hdFactStep4_sound {fAcc : ℝ → ℝ} {acc : HdAcc4} {w : ℝ} {wNeg : 
     have hsgn1 : (if Bool.xor wNeg true then (-1 : ℝ) else 1) = -sw := by cases wNeg <;> simp [sw]
     have hwt0R : (wt0 : ℝ) = (wLo : ℝ) * (at0 : ℝ) := by change ((wLo * at0 : ℕ) : ℝ) = _; push_cast; rfl
     have ht0Eq : t0 = (if negT then (-1 : ℝ) else 1) * ((at0 : ℝ) / S) := by cases negT <;> simpa using htSign
-    have hinv_t0 : 1 / t0 = (if negT then (-1 : ℝ) else 1) * ((S : ℝ) / (at0 : ℝ)) := by rw [ht0Eq]; cases negT <;> simp
     have hX0 : (if sgn0 then (-1 : ℝ) else 1) * (((Nat.mul wt0 lg.1 : ℕ) : ℝ) - (BIAS_1 : ℝ) * (wt0 : ℝ)) / (SP2 : ℝ) =
         (S : ℝ) * (w0 * t0 * (((lg.1 : ℝ) - (BIAS_1 : ℝ)) / S)) := by
       rw [hsgn0, ht0Eq, hsp.1]; simp only [Nat.mul_eq]; push_cast; dsimp [w0]; rw [hwt0R]; field_simp [Sr_pos.ne']
     have hX1 : (hPN : ℝ) * ((if Bool.xor wNeg true then (-1 : ℝ) else 1) * (((Nat.mul wLo lg.1 : ℕ) : ℝ) - (LOG_BIAS : ℝ) * (wLo : ℝ))) / (SP2 : ℝ) =
         (S : ℝ) * (-(w0 * h) * (((lg.1 : ℝ) - (LOG_BIAS : ℝ)) / S)) := by
       rw [hsgn1, hsp.1]; simp only [Nat.mul_eq]; push_cast; dsimp [w0, h]; field_simp [Sr_pos.ne']
-    have hat2Pos : 0 < at2 := Nat.mul_pos hatPos hatPos
-    have hat3Pos : 0 < Nat.mul at2 at0 := Nat.mul_pos hat2Pos hatPos
     have hd2Pos : 0 < d2 := Nat.mul_pos (by change 0 < at0 - hPN; omega) (by change 0 < at0 - hPN; omega)
     have hd4Pos : 0 < Nat.mul d2 d2 := Nat.mul_pos hd2Pos hd2Pos
-    have hq2Err := nat_div_err4 (a := Nat.mul S wLo) hatPos
-    have hq3Err := nat_div_err4 (a := Nat.mul SP2 wLo) hat2Pos
-    have hq4Err := nat_div_err4 (a := Nat.mul SP3 wLo) hat3Pos
     have hqTErr := nat_div_err4 (a := Nat.mul SP4 wHi) hd4Pos
+    have h234 := hdFactStep4_err234 hh0 hhLe rfl rfl hhHalf hatPos ht_gt hdwBnd htSign htAbs
+    have herr2 : |(S : ℝ) * (w * (h ^ 2 / (2 * t0))) -
+        (hPN : ℝ) ^ 2 * ((if sgn0 then (-1 : ℝ) else 1) * (q2 : ℝ)) / (SP2_2 : ℝ)| ≤ (dW : ℝ) + 1 / 4 := h234.1
+    have herr3 : |(S : ℝ) * (w * (h ^ 3 / (6 * t0 ^ 2))) -
+        (hPN : ℝ) ^ 3 * ((if wNeg then (-1 : ℝ) else 1) * (q3 : ℝ)) / (SP3_6 : ℝ)| ≤ (dW : ℝ) + 1 / 4 := h234.2.1
+    have herr4 : |(S : ℝ) * (w * (h ^ 4 / (12 * t0 ^ 3))) -
+        (hPN : ℝ) ^ 4 * ((if sgn0 then (-1 : ℝ) else 1) * (q4 : ℝ)) / (SP4_12 : ℝ)| ≤ (dW : ℝ) + 1 / 4 := h234.2.2
     intro u hu
     obtain ⟨m0, m1, m2, m3, m4, hMeq, hMerr⟩ := hM u hu
     have htay := Hd_deg4_taylor_bound hh0.le ht_gt hu
@@ -216,115 +356,6 @@ theorem hdFactStep4_sound {fAcc : ℝ → ℝ} {acc : HdAcc4} {w : ℝ} {wNeg : 
           rw [h2] at h1
           exact h1.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right h3 (Nat.cast_nonneg _)) (by positivity))
         exact (abs_add_le _ _).trans (by linarith)
-      have h2hS : (hPN : ℝ) ≤ (S : ℝ) / 2 := by linarith [show (2 : ℝ) * (hPN : ℝ) ≤ (S : ℝ) by exact_mod_cast hhHalf]
-      have herr2 : |(S : ℝ) * (w * (h ^ 2 / (2 * t0))) -
-          (hPN : ℝ) ^ 2 * ((if sgn0 then (-1 : ℝ) else 1) * (q2 : ℝ)) / (SP2_2 : ℝ)| ≤ (dW : ℝ) + 1 / 4 := by
-        have hX2 : (S : ℝ) * (w0 * (h ^ 2 / (2 * t0))) =
-            (hPN : ℝ) ^ 2 * ((if sgn0 then (-1 : ℝ) else 1) * (((Nat.mul S wLo : ℕ) : ℝ) / (at0 : ℝ))) / (SP2_2 : ℝ) := by
-          rw [hsgn0, hsp.2.2.2.2.1]; simp only [Nat.mul_eq]; push_cast; dsimp [w0, h]
-          rw [show h ^ 2 / (2 * t0) = ((hPN : ℝ) / S) ^ 2 / 2 * (1 / t0) by dsimp [h]; ring, hinv_t0]
-          field_simp [Sr_pos.ne', (show (at0 : ℝ) ≠ 0 by exact_mod_cast hatPos.ne')]
-        have hdecomp : (S : ℝ) * (w * (h ^ 2 / (2 * t0))) - (hPN : ℝ) ^ 2 * ((if sgn0 then (-1 : ℝ) else 1) * (q2 : ℝ)) / (SP2_2 : ℝ) =
-            (S : ℝ) * ((w - w0) * (h ^ 2 / (2 * t0))) +
-            (hPN : ℝ) ^ 2 * (if sgn0 then (-1 : ℝ) else 1) * ((((Nat.mul S wLo : ℕ) : ℝ) / (at0 : ℝ)) - (q2 : ℝ)) / (SP2_2 : ℝ) := by
-          rw [show (S : ℝ) * (w * (h ^ 2 / (2 * t0))) = (S : ℝ) * ((w - w0) * (h ^ 2 / (2 * t0))) + (S : ℝ) * (w0 * (h ^ 2 / (2 * t0))) by ring, hX2]; ring
-        rw [hdecomp]
-        have ha1 : |(S : ℝ) * ((w - w0) * (h ^ 2 / (2 * t0)))| ≤ (dW : ℝ) := by
-          rw [abs_mul, abs_mul, abs_of_pos Sr_pos, abs_div, abs_pow, abs_of_pos hh0, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-          have h1 : (S : ℝ) * |w - w0| ≤ (dW : ℝ) := by rw [← le_div_iff₀' Sr_pos]; exact hdwBnd
-          have h2 : h ^ 2 / (2 * |t0|) ≤ 1 := by rw [div_le_one (by linarith only [hh0, ht_gt])]; nlinarith only [ht_gt, hh0, hhLe]
-          rw [show (S : ℝ) * (|w - w0| * (h ^ 2 / (2 * |t0|))) = ((S : ℝ) * |w - w0|) * (h ^ 2 / (2 * |t0|)) by ring]
-          exact (mul_le_mul h1 h2 (div_nonneg (sq_nonneg h) (by linarith only [hh0, ht_gt])) (Nat.cast_nonneg _)).trans (by linarith)
-        have ha2 : |(hPN : ℝ) ^ 2 * (if sgn0 then (-1 : ℝ) else 1) * ((((Nat.mul S wLo : ℕ) : ℝ) / (at0 : ℝ)) - (q2 : ℝ)) / (SP2_2 : ℝ)| ≤ 1 / 4 := by
-          have hsabs : |(if sgn0 then (-1 : ℝ) else 1)| = 1 := by cases sgn0 <;> simp
-          have hdenPos : (0 : ℝ) < (SP2_2 : ℝ) := Nat.cast_pos.mpr hsp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-          rw [abs_div, abs_of_pos hdenPos, abs_mul, abs_mul, hsabs, mul_one, abs_of_nonneg (sq_nonneg _)]
-          have hqabs : |((Nat.mul S wLo : ℕ) : ℝ) / (at0 : ℝ) - (q2 : ℝ)| ≤ 1 := abs_le.mpr ⟨by linarith only [hq2Err.1], hq2Err.2⟩
-          have hfrac : (hPN : ℝ) ^ 2 / (SP2_2 : ℝ) ≤ 1 / 4 := by
-            rw [hsp.2.2.2.2.1, div_le_div_iff₀ (mul_pos (by norm_num) (pow_pos Sr_pos 2)) (by norm_num)]
-            have hleS : (hPN : ℝ) ≤ (S : ℝ) / 2 := by linarith only [h2hS]
-            have h2le : (hPN : ℝ) ^ 2 ≤ ((S : ℝ) / 2) ^ 2 := pow_le_pow_left₀ (Nat.cast_nonneg _) hleS 2
-            nlinarith only [h2le, pow_pos Sr_pos 2]
-          have hstep : (hPN : ℝ) ^ 2 * |((Nat.mul S wLo : ℕ) : ℝ) / (at0 : ℝ) - (q2 : ℝ)| / (SP2_2 : ℝ) ≤ (hPN : ℝ) ^ 2 / (SP2_2 : ℝ) := by
-            rw [mul_div_right_comm]; exact mul_le_of_le_one_right (div_nonneg (sq_nonneg _) hdenPos.le) hqabs
-          linarith only [hstep, hfrac]
-        exact (abs_add_le _ _).trans (by linarith only [ha1, ha2])
-      have herr3 : |(S : ℝ) * (w * (h ^ 3 / (6 * t0 ^ 2))) -
-          (hPN : ℝ) ^ 3 * ((if wNeg then (-1 : ℝ) else 1) * (q3 : ℝ)) / (SP3_6 : ℝ)| ≤ (dW : ℝ) + 1 / 4 := by
-        have hX3 : (S : ℝ) * (w0 * (h ^ 3 / (6 * t0 ^ 2))) =
-            (hPN : ℝ) ^ 3 * (sw * (((Nat.mul SP2 wLo : ℕ) : ℝ) / (at2 : ℝ))) / (SP3_6 : ℝ) := by
-          rw [hsp.2.2.2.2.2.1]; simp only [at2, Nat.mul_eq]; push_cast; rw [hsp.1]
-          rw [← sq_abs t0, htAbs]; dsimp [w0, h]
-          field_simp [Sr_pos.ne', (show (at0 : ℝ) ≠ 0 by exact_mod_cast hatPos.ne')]
-        have hdecomp : (S : ℝ) * (w * (h ^ 3 / (6 * t0 ^ 2))) - (hPN : ℝ) ^ 3 * (sw * (q3 : ℝ)) / (SP3_6 : ℝ) =
-            (S : ℝ) * ((w - w0) * (h ^ 3 / (6 * t0 ^ 2))) +
-            (hPN : ℝ) ^ 3 * sw * ((((Nat.mul SP2 wLo : ℕ) : ℝ) / (at2 : ℝ)) - (q3 : ℝ)) / (SP3_6 : ℝ) := by
-          rw [show (S : ℝ) * (w * (h ^ 3 / (6 * t0 ^ 2))) = (S : ℝ) * ((w - w0) * (h ^ 3 / (6 * t0 ^ 2))) + (S : ℝ) * (w0 * (h ^ 3 / (6 * t0 ^ 2))) by ring, hX3]; ring
-        rw [hdecomp]
-        have ha1 : |(S : ℝ) * ((w - w0) * (h ^ 3 / (6 * t0 ^ 2)))| ≤ (dW : ℝ) := by
-          rw [abs_mul, abs_mul, abs_of_pos Sr_pos, abs_div, abs_pow, abs_of_pos hh0, abs_mul,
-              abs_of_pos (by norm_num : (0 : ℝ) < 6), abs_of_nonneg (sq_nonneg t0)]
-          have h1 : (S : ℝ) * |w - w0| ≤ (dW : ℝ) := by rw [← le_div_iff₀' Sr_pos]; exact hdwBnd
-          have h2 : h ^ 3 / (6 * t0 ^ 2) ≤ 1 := by
-            have ht2 : h ^ 2 < t0 ^ 2 := by rw [← sq_abs t0]; nlinarith only [ht_gt, hh0]
-            rw [div_le_one (by nlinarith only [ht2, hh0])]; nlinarith only [ht2, hh0, hhLe]
-          rw [show (S : ℝ) * (|w - w0| * (h ^ 3 / (6 * t0 ^ 2))) = ((S : ℝ) * |w - w0|) * (h ^ 3 / (6 * t0 ^ 2)) by ring]
-          exact (mul_le_mul h1 h2 (div_nonneg (pow_nonneg hh0.le 3) (by positivity)) (Nat.cast_nonneg _)).trans (by linarith)
-        have ha2 : |(hPN : ℝ) ^ 3 * sw * ((((Nat.mul SP2 wLo : ℕ) : ℝ) / (at2 : ℝ)) - (q3 : ℝ)) / (SP3_6 : ℝ)| ≤ 1 / 4 := by
-          have hsabs : |sw| = 1 := by cases wNeg <;> simp [sw]
-          have hdenPos : (0 : ℝ) < (SP3_6 : ℝ) := Nat.cast_pos.mpr hsp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-          rw [abs_div, abs_of_pos hdenPos, abs_mul, abs_mul, hsabs, mul_one, abs_of_nonneg (pow_nonneg (Nat.cast_nonneg _) 3)]
-          have hqabs : |((Nat.mul SP2 wLo : ℕ) : ℝ) / (at2 : ℝ) - (q3 : ℝ)| ≤ 1 := by dsimp only [q3]; exact abs_le.mpr ⟨by linarith only [hq3Err.1], hq3Err.2⟩
-          have hfrac : (hPN : ℝ) ^ 3 / (SP3_6 : ℝ) ≤ 1 / 4 := by
-            rw [hsp.2.2.2.2.2.1]
-            have hleS : (hPN : ℝ) ≤ (S : ℝ) := by exact_mod_cast (show hPN ≤ S by omega)
-            have h3le : (hPN : ℝ) ^ 3 ≤ (S : ℝ) ^ 3 := pow_le_pow_left₀ (Nat.cast_nonneg _) hleS 3
-            rw [div_le_div_iff₀ (mul_pos (by norm_num) (pow_pos Sr_pos 3)) (by norm_num)]; linarith only [h3le, pow_pos Sr_pos 3]
-          have hstep : (hPN : ℝ) ^ 3 * |((Nat.mul SP2 wLo : ℕ) : ℝ) / (at2 : ℝ) - (q3 : ℝ)| / (SP3_6 : ℝ) ≤ (hPN : ℝ) ^ 3 / (SP3_6 : ℝ) := by
-            rw [mul_div_right_comm]; exact mul_le_of_le_one_right (div_nonneg (pow_nonneg (Nat.cast_nonneg _) 3) hdenPos.le) hqabs
-          linarith only [hstep, hfrac]
-        exact (abs_add_le _ _).trans (by linarith only [ha1, ha2])
-      have herr4 : |(S : ℝ) * (w * (h ^ 4 / (12 * t0 ^ 3))) -
-          (hPN : ℝ) ^ 4 * ((if sgn0 then (-1 : ℝ) else 1) * (q4 : ℝ)) / (SP4_12 : ℝ)| ≤ (dW : ℝ) + 1 / 4 := by
-        have hX4 : (S : ℝ) * (w0 * (h ^ 4 / (12 * t0 ^ 3))) =
-            (hPN : ℝ) ^ 4 * ((if sgn0 then (-1 : ℝ) else 1) * (((Nat.mul SP3 wLo : ℕ) : ℝ) / ((Nat.mul at2 at0 : ℕ) : ℝ))) / (SP4_12 : ℝ) := by
-          rw [hsgn0, hsp.2.2.2.2.2.2.1]; simp only [at2, Nat.mul_eq]; push_cast; rw [hsp.2.1]
-          have ht3 : t0 ^ 3 = (if negT then (-1 : ℝ) else 1) * ((at0 : ℝ) / S) ^ 3 := by
-            rw [ht0Eq, mul_pow]; cases negT <;> norm_num
-          rw [ht3]; dsimp [w0, h]
-          cases negT <;> simp <;> field_simp [Sr_pos.ne', (show (at0 : ℝ) ≠ 0 by exact_mod_cast hatPos.ne')]
-        have hdecomp : (S : ℝ) * (w * (h ^ 4 / (12 * t0 ^ 3))) - (hPN : ℝ) ^ 4 * ((if sgn0 then (-1 : ℝ) else 1) * (q4 : ℝ)) / (SP4_12 : ℝ) =
-            (S : ℝ) * ((w - w0) * (h ^ 4 / (12 * t0 ^ 3))) +
-            (hPN : ℝ) ^ 4 * (if sgn0 then (-1 : ℝ) else 1) * ((((Nat.mul SP3 wLo : ℕ) : ℝ) / ((Nat.mul at2 at0 : ℕ) : ℝ)) - (q4 : ℝ)) / (SP4_12 : ℝ) := by
-          rw [show (S : ℝ) * (w * (h ^ 4 / (12 * t0 ^ 3))) = (S : ℝ) * ((w - w0) * (h ^ 4 / (12 * t0 ^ 3))) + (S : ℝ) * (w0 * (h ^ 4 / (12 * t0 ^ 3))) by ring, hX4]; ring
-        rw [hdecomp]
-        have ha1 : |(S : ℝ) * ((w - w0) * (h ^ 4 / (12 * t0 ^ 3)))| ≤ (dW : ℝ) := by
-          rw [abs_mul, abs_mul, abs_of_pos Sr_pos, abs_div, abs_pow, abs_of_pos hh0, abs_mul,
-              abs_of_pos (by norm_num : (0 : ℝ) < 12), abs_pow]
-          have h1 : (S : ℝ) * |w - w0| ≤ (dW : ℝ) := by rw [← le_div_iff₀' Sr_pos]; exact hdwBnd
-          have h2 : h ^ 4 / (12 * |t0| ^ 3) ≤ 1 := by
-            have ht0Pos : 0 < |t0| := lt_trans hh0 ht_gt
-            have ht3 : h ^ 3 < |t0| ^ 3 := pow_lt_pow_left₀ ht_gt hh0.le (by norm_num)
-            have h3pos : 0 < 12 * |t0| ^ 3 := by positivity
-            rw [div_le_one h3pos]
-            have : h ^ 4 = h * h ^ 3 := by ring
-            have h03 : 0 ≤ h ^ 3 := pow_nonneg hh0.le 3
-            nlinarith only [ht3, hh0, hhLe, this, h03]
-          rw [show (S : ℝ) * (|w - w0| * (h ^ 4 / (12 * |t0| ^ 3))) = ((S : ℝ) * |w - w0|) * (h ^ 4 / (12 * |t0| ^ 3)) by ring]
-          exact (mul_le_mul h1 h2 (by positivity) (Nat.cast_nonneg _)).trans (by linarith)
-        have ha2 : |(hPN : ℝ) ^ 4 * (if sgn0 then (-1 : ℝ) else 1) * ((((Nat.mul SP3 wLo : ℕ) : ℝ) / ((Nat.mul at2 at0 : ℕ) : ℝ)) - (q4 : ℝ)) / (SP4_12 : ℝ)| ≤ 1 / 4 := by
-          have hsabs : |(if sgn0 then (-1 : ℝ) else 1)| = 1 := by cases sgn0 <;> simp
-          have hdenPos : (0 : ℝ) < (SP4_12 : ℝ) := Nat.cast_pos.mpr hsp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-          rw [abs_div, abs_of_pos hdenPos, abs_mul, abs_mul, hsabs, mul_one, abs_of_nonneg (pow_nonneg (Nat.cast_nonneg _) 4)]
-          have hqabs : |((Nat.mul SP3 wLo : ℕ) : ℝ) / ((Nat.mul at2 at0 : ℕ) : ℝ) - (q4 : ℝ)| ≤ 1 := by dsimp only [q4]; exact abs_le.mpr ⟨by linarith only [hq4Err.1], hq4Err.2⟩
-          have hfrac : (hPN : ℝ) ^ 4 / (SP4_12 : ℝ) ≤ 1 / 4 := by
-            rw [hsp.2.2.2.2.2.2.1]; have hleS : (hPN : ℝ) ≤ (S : ℝ) := by exact_mod_cast (show hPN ≤ S by omega)
-            have h4le : (hPN : ℝ) ^ 4 ≤ (S : ℝ) ^ 4 := pow_le_pow_left₀ (Nat.cast_nonneg _) hleS 4
-            rw [div_le_div_iff₀ (mul_pos (by norm_num) (pow_pos Sr_pos 4)) (by norm_num)]; linarith only [h4le, pow_pos Sr_pos 4]
-          have hstep : (hPN : ℝ) ^ 4 * |((Nat.mul SP3 wLo : ℕ) : ℝ) / ((Nat.mul at2 at0 : ℕ) : ℝ) - (q4 : ℝ)| / (SP4_12 : ℝ) ≤ (hPN : ℝ) ^ 4 / (SP4_12 : ℝ) := by
-            rw [mul_div_right_comm]; exact mul_le_of_le_one_right (div_nonneg (pow_nonneg (Nat.cast_nonneg _) 4) hdenPos.le) hqabs
-          linarith only [hstep, hfrac]
-        exact (abs_add_le _ _).trans (by linarith only [ha1, ha2])
       rw [hkCVal_add4, hkCVal_add4, pairVal_add4, pairVal_add4, pairVal_add4]
       have htri0 : |(S : ℝ) * (m0 + w * t0 * (Real.log |t0| - 1) + w * err) -
           (hkCVal BIAS_1 acc.1 + (if sgn0 then -1 else 1) * (((Nat.mul wt0 lg.1 : ℕ) : ℝ) - (BIAS_1 : ℝ) * (wt0 : ℝ))) / (SP2 : ℝ)| ≤

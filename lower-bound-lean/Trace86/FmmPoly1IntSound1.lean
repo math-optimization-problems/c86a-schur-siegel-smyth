@@ -189,7 +189,7 @@ lemma realHorner_spec (m x : ℝ) (p : List ℝ) :
         rw [List.length_cons, pow_succ]; linarith
     exact hgo rest c0
 
--- Pascal error propagation through hornerPure!
+-- Pascal error propagation through hornerPure.
 private lemma hornerPureGo_err {mP : ℤ} {M pPass : ℕ}
     (hM1 : 1 ≤ M) (hmBnd : |(mP : ℝ) / S| ≤ (M : ℝ)) :
     ∀ (rRest : List ℝ) (iRest : List ℤ) (accR : ℝ) (accI : ℤ) (j0 : ℕ)
@@ -345,7 +345,7 @@ lemma hornerPure_err {mP : ℤ} {M pPass : ℕ}
         simpa [show 0 + 1 + k = k + 1 by omega] using herr (k + 1) (Nat.succ_lt_succ hk)
       simpa using hornerPureGo_err hM1 hmBnd cs is cr ci 0 [] [] hlen rfl rfl (by intro _ h; omega) hacc hrest
 
--- Full Ruffini-Horner shift soundness!
+-- Full Ruffini-Horner shift soundness.
 private lemma polyShiftHornerGo_sound {mP hP : ℤ} {M d : ℕ}
     (hM1 : 1 ≤ M) (hmBnd : |(mP : ℝ) / S| ≤ (M : ℝ)) (hhBnd : |(hP : ℝ) / S| ≤ 1) :
     ∀ (fuel k : ℕ) (pR : List ℝ) (pI : List ℤ) (hp : ℤ),

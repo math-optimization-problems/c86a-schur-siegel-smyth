@@ -8,17 +8,21 @@ project:
     C_86a >= 901112341/500000000 = 1.802224682 for the Schur-Siegel-Smyth trace
     constant (teorth/optimizationproblems constant 86a), improving Tomar's (2026)
     Lean 4 lower bound 901111277/500000000 ([Tom2026]) by +2.128e-6. For every
-    eps > 0, Trace86.c86a_schur_siegel_smyth_lower_bound proves that only
-    finitely many monic irreducible totally positive integer polynomials P
-    satisfy traceP P <= (901112341/500000000 - eps) * deg(P). Adapts the
-    Apache-2.0 potential-theory energy-smoothing and piecewise-linear measure
-    bridge of Tomar (v4) to Lean 4.36.0, and introduces a 100-bit dimensionless
-    normalized-moment 1D Fast Multipole (M2M/M2L) and Top-Down L2L panel
-    certificate verifier over arbitrary-precision integers certifying 17 integer
-    polynomials, an 8,679-segment piecewise-linear density, 84 depth-5 energy
-    blocks (recursively split across 16 shards), 23,272 dyadic panels on [0, 8]
-    (64 parallel shards), and shifted-polynomial right-tail positivity on
-    [8, infty) inside the Lean 4.36.0 kernel.
+    eps > 0, Trace86.c86a_schur_siegel_smyth_lower_bound proves that the set
+    TPTraceLe (901112341/500000000 - eps) of totally positive algebraic integers
+    alpha in C (each witnessed by an irreducible integer polynomial P with
+    traceP P <= (901112341/500000000 - eps) * deg(P)) is finite (equivalently,
+    only finitely many monic irreducible totally positive integer polynomials
+    satisfy this ratio bound). Adapts the Apache-2.0 potential-theory
+    energy-smoothing and piecewise-linear measure bridge of Tomar (v4) to Lean
+    4.36.0, and introduces a 100-bit dimensionless normalized-moment 1D Fast
+    Multipole (M2M/M2L) and Top-Down L2L quartic panel certificate verifier over
+    arbitrary-precision integers certifying 17 integer polynomials, an
+    8,679-segment piecewise-linear density, a mixed-depth partition into 84
+    energy blocks (28 cross-block depth-3 interactions plus 56 refined diagonal
+    sub-blocks across 16 shards), 11,203 dyadic leaf panels on [0, 8] (64
+    parallel shards), and shifted-polynomial right-tail positivity on [8, infty)
+    inside the Lean 4.36.0 kernel.
   authors:
     - "G. Du"
   license: "Apache-2.0"
@@ -125,28 +129,31 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Prepared with AI assistance. Offline numerical convex optimization and
-        deterministic integer tree/shard generation scripts synthesized the 17
-        polynomial weights, 8,680 piecewise-linear density knots/masses/heights/slopes,
-        8,678 normalized-moment internal tree nodes, recursively split 84-block
-        energy shards, and 23,272-leaf dyadic panel witness tree emitted under
-        Trace86/Cert/*.lean (outside the trusted base; every knot/height/slope
-        enclosure, M2M tree consistency check, FMM energy evaluation, 64-shard
-        L2L panel positivity tree, and right-tail coefficient check is verified
-        inside Lean 4.36.0 via decide +kernel).
+        AI assistance was used for porting Tomar's Apache-2.0 analytic bridge
+        to Lean 4.36.0, designing and proving soundness of the 100-bit integer
+        1D-FMM and quartic L2L kernel verifiers (verifyPanelTreeChunked,
+        FmmStrictPanel, FmmStrictEnergy, KSChunks), Lean tactic scripting, and
+        repository documentation and metadata. Separately, offline numerical
+        convex optimization and deterministic generation scripts produced the
+        17 polynomial weights, 8,680 density knots/masses/heights/slopes, 8,678
+        normalized-moment internal tree nodes, mixed-depth 84-block energy
+        shards (28 depth-3 cross blocks and 56 refined diagonal sub-blocks),
+        and 11,203-leaf dyadic panel witness tree in Trace86/Cert/*.lean
+        outside the trusted base; all certificate checks run inside the Lean
+        4.36.0 kernel via decide +kernel (and decide for the right-tail check).
 
 fidelity:
   divergences: >-
     Challenge.lean states Trace86.c86a_schur_siegel_smyth_lower_bound in the
-    polynomial finiteness form: for every eps > 0, (TPTraceLe (901112341 /
-    500000000 - eps)).Finite, where TPTraceLe B consists of monic irreducible
-    integer polynomials (AuxCommon.IsMinpolyZ) whose complex roots are all
-    strictly positive real numbers (Trace86.AllRootsPos) and satisfy
-    traceP P <= B * natDegree P. Passing from this finiteness statement over
-    minimal polynomials in Z[X] to the lim inf over totally positive algebraic
-    integers alpha (each having a unique minimal polynomial in Z[X] with
-    deg(P) = deg(alpha) and tr(alpha) = traceP P) is a standard algebraic
-    identification not restated as a separate liminf theorem.
+    finiteness form over algebraic integers: for every eps > 0,
+    (TPTraceLe (901112341 / 500000000 - eps)).Finite, where TPTraceLe B is the
+    set of totally positive algebraic integers alpha in C witnessed by an
+    irreducible integer polynomial P (AuxCommon.IsMinpolyZ alpha P,
+    Trace86.AllRootsPos P) satisfying traceP P <= B * natDegree P. The
+    equivalent polynomial finiteness statement follows immediately by sending
+    each alpha to its unique monic minimal polynomial in Z[X]; passing to the
+    lim inf formulation over totally positive algebraic integers is a standard
+    consequence not restated as a separate liminf theorem.
 
 review:
   status: "unreviewed"
@@ -161,7 +168,7 @@ alignment:
       lean: "Trace86.c86a_schur_siegel_smyth_lower_bound"
       module: "Solution"
       status: "proved"
-      note: "Proves that only finitely many monic irreducible totally positive Z[X] polynomials have trace-to-degree ratio <= 901112341/500000000 - eps."
+      note: "Proves finiteness of TPTraceLe (901112341/500000000 - eps), the set of totally positive algebraic integers in C witnessed by an irreducible integer polynomial with trace-to-degree ratio <= 901112341/500000000 - eps."
     - source: "Gaussian-kernel logarithmic energy smoothing (Saff-Totik Lemma I.1.8 + Jensen)"
       lean: "AuxCommon.energySmoothing"
       module: "AuxCommon.EnergyProof"
@@ -171,12 +178,12 @@ alignment:
       lean: "Trace86.Cert.cert_energy_lower_bound"
       module: "Trace86.Cert.EnergyAssembly"
       status: "proved"
-      note: "Assembles 84 depth-5 symmetric FMM blocks recursively split across 16 shards proving eLoCert <= sCert * logEnergy nuCert."
+      note: "Assembles 84 mixed-depth symmetric FMM blocks (28 depth-3 cross blocks plus 56 refined diagonal sub-blocks across 16 shards) proving eLoCert <= sCert * logEnergy nuCert."
     - source: "Top-Down L2L panel positivity on [0, 8]"
       lean: "Trace86.Cert.cert_aux_pos_on_0_8"
       module: "Trace86.Cert.PanelAssembly"
       status: "proved"
-      note: "Assembles 64 parallel panel shards (23,272 dyadic leaves) proving F(x) > 0 off the roots of Q_j on [0, 8]."
+      note: "Assembles 64 parallel panel shards (11,203 dyadic leaf panels) proving F(x) > 0 off the roots of Q_j on [0, 8]."
     - source: "Shifted-polynomial right-tail bound on [8, infty)"
       lean: "Trace86.Cert.cert_aux_nonneg_on_ge_8"
       module: "Trace86.Cert.RightTailProof"
