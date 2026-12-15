@@ -82,7 +82,11 @@ sources:
     note: >-
       Establishes C_86a >= 1.8022246 using continuous piecewise-linear densities
       on an 8,680-node rational mesh; source of the 8,680 rational mesh nodes
-      used here (CC BY 4.0, see NOTICE).
+      and 14 principal monic polynomials Q_0..Q_13 reproduced unchanged as Lean
+      literals (CC BY 4.0, see NOTICE). Trailing polynomials Q_15 and Q_16 also
+      appear in prior 86a catalog pools ([FS2026], [LaV2026]), and Q_14 was
+      selected by offline search; all 17 polynomial weights, 8,678 interior hat
+      masses, and FMM/panel tables were recomputed offline (see NOTICE).
   - title: "Certified lower bound for the Schur-Siegel-Smyth trace constant"
     authors:
       - "Will Kirschenman"
@@ -92,6 +96,24 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Reported rational/Arb/MPFR certificate 225278083/125000000 = 1.802224664* ([K2026]) on Giraudin's 8,680-node mesh."
+  - title: "Lower bound C_86 >= 90111233353/50000000000 = 1.80222466706"
+    authors:
+      - "FireflySentinel"
+    id: "https://github.com/FireflySentinel"
+    type: "other"
+    location: "teorth/optimizationproblems constants/86a.md entry [FS2026] (commit f797b565f3e46ee0e3b5bb1efa4ed748c0c02081)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Unrefereed certificate delta over [K2026] ([FS2026]) adding 5x^4 - 21x^3 + 27x^2 - 11x + 1."
+  - title: "Lower bound C_86 >= 3604449361/2000000000 = 1.8022246805 via 19-polynomial Smyth hat certificate"
+    authors:
+      - "Alexander LaVerdi"
+    id: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/27-smyth-trace-c86"
+    type: "other"
+    location: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/27-smyth-trace-c86"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Unrefereed 19-polynomial certificate ([LaV2026]) on Giraudin's 8,680-node mesh."
   - title: "Certificate for C_86a >= 1.802224680654"
     authors:
       - "Kairui Feng"
@@ -104,6 +126,17 @@ sources:
       Comparison baseline 901112340327/500000000000 = 1.802224680654*
       ([Feng2026c86], unreviewed) on Giraudin's 8,680-node mesh, from the 86a
       catalog table accessed 2026-12-15.
+  - title: "Certificate for C_86a >= 1.8022246983"
+    authors:
+      - "Sonny"
+    id: "https://github.com/SonnyChecksIn/sss-trace-lower-bound-86a/tree/8bf3ff26ccc386400abccd14dcfbfb8b107d6f87"
+    type: "other"
+    location: "https://github.com/SonnyChecksIn/sss-trace-lower-bound-86a/tree/8bf3ff26ccc386400abccd14dcfbfb8b107d6f87"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Larger unreviewed computer-assisted lower bound 1.8022246983*
+      ([Son2026g], dated 2026-12-15) listed on the 86a catalog table.
   - title: "Logarithmic Potentials with External Fields"
     authors:
       - "Edward B. Saff"
@@ -204,7 +237,7 @@ alignment:
       module: "Trace86.Cert.EnergyAssembly"
       status: "proved"
       note: "Proves eLoCert <= sCert * logEnergy nuCert across 84 symmetric FMM blocks."
-    - source: "Positivity of the auxiliary function on [0, 8]"
+    - source: "Strict positivity of the auxiliary function on [0, 8] away from the zeros of the auxiliary polynomials"
       lean: "Trace86.Cert.cert_aux_pos_on_0_8"
       module: "Trace86.Cert.PanelAssembly"
       status: "proved"
@@ -218,4 +251,4 @@ alignment:
 acknowledgements: >-
   Tejasvi Singh Tomar (schur-siegel-smyth-trace-bounds-v4, Apache-2.0,
   doi:10.5281/zenodo.23563971) and David Niedbala Giraudin (8,680 rational
-  mesh nodes, Hexagon 2611.00275v1, CC BY 4.0).
+  mesh nodes and 14 principal polynomials, Hexagon 2611.00275v1, CC BY 4.0).

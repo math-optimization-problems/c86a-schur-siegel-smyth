@@ -29,9 +29,10 @@ Modifications made in this repository:
   - Replaced the numerical certificate checker backend with scale-2^100 fixed-point
     1D Fast Multipole (M2M/M2L/L2L) Lean 4.36.0 kernel verifiers and soundness proofs.
 
-2. Rational mesh nodes in `lower-bound-lean/` (CC BY 4.0):
+2. Rational mesh nodes and principal polynomial pool in `lower-bound-lean/` (CC BY 4.0):
 The 8,680 rational mesh nodes in `lower-bound-lean/Trace86/Cert/Data00..07.lean`
-are derived from:
+and the 14 principal monic integer polynomials `Q_0..Q_13` are reproduced
+unchanged (converted to Lean literals) from:
 
   David Niedbala Giraudin,
   "The Schur-Siegel-Smyth trace problem: the lower bound 1.8022246",
@@ -39,6 +40,14 @@ are derived from:
   ancillary file `cert_SSS_1802224600.json`,
   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
-The 17 auxiliary polynomial weights, piecewise-linear hat masses/heights/slopes,
-and 11,203-leaf FMM/panel certificate tables on that mesh were recomputed offline
-for the bound 901112341/500000000 = 1.802224682.
+Modifications to the certificate on this mesh:
+Among the three trailing polynomials (`Q_14..Q_16`, weights <= 10^-10),
+`Q_15 = 5x^4 - 21x^3 + 27x^2 - 11x + 1` and `Q_16 = x^3 - 6x^2 + 8x - 1`
+also appear in prior 86a catalog polynomial pools (FireflySentinel `[FS2026]`
+and Alexander LaVerdi `[LaV2026]`), and `Q_14 = 357x - 19` was selected by
+offline search. All 17 polynomial weights, all 8,678 interior hat masses, all
+8,680 nodal heights (including the two zero endpoints), all 8,679 segment
+slopes, and all 11,203-leaf FMM/panel certificate tables were recomputed
+offline on Giraudin's 8,680-node mesh for 901112341/500000000 = 1.802224682
+(no weights or certificate values were copied from Feng, Kirschenman,
+`[FS2026]`, or `[LaV2026]`).
