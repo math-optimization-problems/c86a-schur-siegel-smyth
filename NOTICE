@@ -1,0 +1,26 @@
+Schur-Siegel-Smyth Trace Constant Bounds (C_86a)
+Copyright 2026 G. Du
+
+This repository includes and adapts Lean 4 analytic potential-theory and
+piecewise-linear closed-form reduction modules under `lower-bound-lean/AuxCommon/`,
+`lower-bound-lean/Trace86/`, `upper-bound-lean/AuxCommon/`, and
+`upper-bound-lean/Trace86/` (`Basic.lean`, `Resultant.lean`, `Northcott.lean`,
+`Averaging.lean`, `EnergyProof.lean`, `Energy/*.lean`, `Statement.lean`,
+`Measure.lean`, `ClosedForm.lean`, `Reduction.lean`) derived from:
+
+  Tejasvi Singh Tomar,
+  "Upper and lower bounds for the Schur-Siegel-Smyth trace problem" (version 4),
+  https://github.com/tejasvi/schur-siegel-smyth-trace-bounds-v4
+  DOI: 10.5281/zenodo.23563971 (code) / 10.5281/zenodo.23563968 (paper),
+  licensed under the Apache License, Version 2.0.
+
+Modifications made in this repository:
+  - Ported the selected analytic bridge modules to Lean 4.36.0 (`module` /
+    `public import` / `@[expose] public section`) and `Mathlib v4.36.0`.
+  - Replaced the upstream quadratic certificate checker with independent
+    100-bit integer 1D Fast Multipole (M2M/M2L/L2L) real and complex
+    kernel certificate verifiers establishing:
+      * Lower bound: `C_86a >= 901112341/500000000 = 1.802224682` (`lower-bound-lean/`).
+      * Upper bound: `C_86a <= 1805479825440/1000000000000 = 1.80547982544` (`upper-bound-lean/`),
+        paired with a complete unconditional Lean 4.36.0 formalization of
+        Alexander Smith's existence theorem (arXiv:2111.12660).

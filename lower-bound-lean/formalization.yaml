@@ -1,0 +1,189 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "1D-FMM Lower Bound 901112341/500000000 for the Schur-Siegel-Smyth Trace Constant"
+  description: >-
+    Lean 4.36.0 + Mathlib v4.36.0 formalization of the lower bound
+    C_86a >= 901112341/500000000 = 1.802224682 for the Schur-Siegel-Smyth trace
+    constant (teorth/optimizationproblems constant 86a), improving Tomar's (2026)
+    Lean 4 lower bound 901111277/500000000 ([Tom2026]) by +2.128e-6. For every
+    eps > 0, Trace86.c86a_schur_siegel_smyth_lower_bound proves that only
+    finitely many monic irreducible totally positive integer polynomials P
+    satisfy traceP P <= (901112341/500000000 - eps) * deg(P). Adapts the
+    Apache-2.0 potential-theory energy-smoothing and piecewise-linear measure
+    bridge of Tomar (v4) to Lean 4.36.0, and introduces a 100-bit dimensionless
+    normalized-moment 1D Fast Multipole (M2M/M2L) and Top-Down L2L panel
+    certificate verifier over arbitrary-precision integers certifying 17 integer
+    polynomials, an 8,679-segment piecewise-linear density, 84 depth-5 energy
+    blocks (recursively split across 16 shards), 23,272 dyadic panels on [0, 8]
+    (64 parallel shards), and shifted-polynomial right-tail positivity on
+    [8, infty) inside the Lean 4.36.0 kernel.
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CA"
+    - "math.OC"
+  msc2020:
+    - "11R04"
+    - "31A15"
+    - "65G20"
+
+sources:
+  - title: "Upper and lower bounds for the Schur-Siegel-Smyth trace problem (v4)"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "doi:10.5281/zenodo.23563971"
+    type: "other"
+    location: "https://github.com/tejasvi/schur-siegel-smyth-trace-bounds-v4"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Apache-2.0 source for the ported potential-theory, energy-smoothing,
+      resultant, Northcott, and piecewise-linear measure reduction modules
+      (AuxCommon/Basic, Resultant, Northcott, Averaging, EnergyProof,
+      Energy/*, Trace86/Statement, Measure, ClosedForm, Reduction), and prior
+      certified benchmark C_86a >= 901111277/500000000 ([Tom2026]).
+  - title: "Upper and lower bounds for the Schur-Siegel-Smyth trace problem (v4, paper)"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "doi:10.5281/zenodo.23563968"
+    type: "paper"
+    location: "https://zenodo.org/records/23563968"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Mathematical exposition of the continuous-density potential-theory
+      auxiliary function method (Lemma T1 and Lemma 2.2) used in the lower bound.
+  - title: "Logarithmic Potentials with External Fields"
+    authors:
+      - "Edward B. Saff"
+      - "Vilmos Totik"
+    type: "book"
+    location: "Springer, Grundlehren der mathematischen Wissenschaften 316 (1997)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Classical potential-theory reference for the negative-definiteness energy lemma (Lemma I.1.8)."
+  - title: "A fast algorithm for particle simulations"
+    authors:
+      - "Leslie Greengard"
+      - "Vladimir Rokhlin"
+    type: "paper"
+    location: "Journal of Computational Physics 73(2) (1987), 325-348"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Fast Multipole Method (M2M/M2L/L2L) algorithm adapted here with certified 100-bit outward-rounded integer intervals."
+  - title: "Optimization Problems: Constant 86a (The Schur-Siegel-Smyth Trace Constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/86a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/86a.md"
+    relationship: "background"
+    note: "Public problem table cataloging bounds on the Schur-Siegel-Smyth trace constant C_86a."
+
+related_formalizations:
+  - name: "schur-siegel-smyth-trace-bounds-v4"
+    id: "https://github.com/tejasvi/schur-siegel-smyth-trace-bounds-v4"
+    relationship: "adapts"
+    note: "Adapts the Apache-2.0 potential-theory reduction modules to Lean 4.36.0 and replaces the certificate backend with a 100-bit integer 1D-FMM + Top-Down L2L kernel verifier for the sharpened bound 901112341/500000000."
+
+status:
+  scope: >-
+    Formal proof of Trace86.c86a_schur_siegel_smyth_lower_bound in Lean 4.36.0
+    and Mathlib v4.36.0; Solution.lean and all of its dependencies contain zero
+    sorry and zero native_decide (Challenge.lean retains a placeholder sorry
+    for Comparator).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Trace86.c86a_schur_siegel_smyth_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Prepared with AI assistance. Offline numerical convex optimization and
+        deterministic integer tree/shard generation scripts synthesized the 17
+        polynomial weights, 8,680 piecewise-linear density knots/masses/heights/slopes,
+        8,678 normalized-moment internal tree nodes, recursively split 84-block
+        energy shards, and 23,272-leaf dyadic panel witness tree emitted under
+        Trace86/Cert/*.lean (outside the trusted base; every knot/height/slope
+        enclosure, M2M tree consistency check, FMM energy evaluation, 64-shard
+        L2L panel positivity tree, and right-tail coefficient check is verified
+        inside Lean 4.36.0 via decide +kernel).
+
+fidelity:
+  divergences: >-
+    Challenge.lean states Trace86.c86a_schur_siegel_smyth_lower_bound in the
+    polynomial finiteness form: for every eps > 0, (TPTraceLe (901112341 /
+    500000000 - eps)).Finite, where TPTraceLe B consists of monic irreducible
+    integer polynomials (AuxCommon.IsMinpolyZ) whose complex roots are all
+    strictly positive real numbers (Trace86.AllRootsPos) and satisfy
+    traceP P <= B * natDegree P. Passing from this finiteness statement over
+    minimal polynomials in Z[X] to the lim inf over totally positive algebraic
+    integers alpha (each having a unique minimal polynomial in Z[X] with
+    deg(P) = deg(alpha) and tr(alpha) = traceP P) is a standard algebraic
+    identification not restated as a separate liminf theorem.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No independent human or third-party referee report accompanies this
+    formalization.
+
+alignment:
+  namespace: "Trace86"
+  statements:
+    - source: "Finiteness bound (TPTraceLe (901112341 / 500000000 - eps)).Finite for every eps > 0"
+      lean: "Trace86.c86a_schur_siegel_smyth_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves that only finitely many monic irreducible totally positive Z[X] polynomials have trace-to-degree ratio <= 901112341/500000000 - eps."
+    - source: "Gaussian-kernel logarithmic energy smoothing (Saff-Totik Lemma I.1.8 + Jensen)"
+      lean: "AuxCommon.energySmoothing"
+      module: "AuxCommon.EnergyProof"
+      status: "proved"
+      note: "Adapted from Tomar (v4) to Lean 4.36.0."
+    - source: "100-bit 1D-FMM logarithmic energy lower bound"
+      lean: "Trace86.Cert.cert_energy_lower_bound"
+      module: "Trace86.Cert.EnergyAssembly"
+      status: "proved"
+      note: "Assembles 84 depth-5 symmetric FMM blocks recursively split across 16 shards proving eLoCert <= sCert * logEnergy nuCert."
+    - source: "Top-Down L2L panel positivity on [0, 8]"
+      lean: "Trace86.Cert.cert_aux_pos_on_0_8"
+      module: "Trace86.Cert.PanelAssembly"
+      status: "proved"
+      note: "Assembles 64 parallel panel shards (23,272 dyadic leaves) proving F(x) > 0 off the roots of Q_j on [0, 8]."
+    - source: "Shifted-polynomial right-tail bound on [8, infty)"
+      lean: "Trace86.Cert.cert_aux_nonneg_on_ge_8"
+      module: "Trace86.Cert.RightTailProof"
+      status: "proved"
+      note: "Certifies F(x) >= 0 on [8, infty) via coefficient-wise positivity of Q_j(8+t) and lc_j*(8+t)^d - Q_j(8+t)."
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0. Adapts the Apache-2.0
+  potential-theory and piecewise-linear measure bridge of Tejasvi Singh Tomar
+  (schur-siegel-smyth-trace-bounds-v4, doi:10.5281/zenodo.23563971).

@@ -1,0 +1,26 @@
+name = "SchurSiegelSmythLowerBound"
+version = "0.1.0"
+defaultTargets = ["Solution", "Challenge", "AxiomAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "AuxCore"
+
+[[lean_lib]]
+name = "AuxCommon"
+
+[[lean_lib]]
+name = "Trace86"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "AxiomAudit"

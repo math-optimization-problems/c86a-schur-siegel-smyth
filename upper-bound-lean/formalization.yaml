@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unconditional Smith Upper Bound 1805479825440/1000000000000 for the Schur-Siegel-Smyth Trace Constant"
+  description: >-
+    Lean 4.36.0 + Mathlib v4.36.0 unconditional formalization of the upper bound
+    C_86a <= 1805479825440/1000000000000 = 1.80547982544 for the Schur-Siegel-Smyth trace
+    constant (teorth/optimizationproblems constant 86a), improving on [Pat2026d]
+    (1.805483736340). Trace86.c86a_schur_siegel_smyth_upper_bound proves
+    (TPTraceLe (1805479825440/1000000000000)).Infinite: there are infinitely many totally
+    positive algebraic integers alpha whose minimal polynomial P in Z[X]
+    satisfies traceP P <= (1805479825440/1000000000000) * natDegree P. Formalizes
+    Alexander Smith's complete unconditional existence theory (arXiv:2111.12660:
+    complex minimum principle Proposition 5.15, Minkowski-Mahler transference
+    Theorem 3.1 / Corollary 3.3, and pruned Chebyshev real-root rounding with
+    Eisenstein irreducibility at p = 2) together with a 100-bit integer 1D-FMM
+    real (U1) and complex-root (U2) certificate verifier over 3,557
+    piecewise-linear density segments, 3,556 internal M2M tree nodes,
+    28 Rabin-certified irreducible integer polynomials, 8
+    parallel U2 shards, and 256 contiguous U1 dyadic panels across
+    24 workload-balanced shards checked inside the Lean 4.36.0
+    kernel via decide +kernel.
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CA"
+    - "math.OC"
+  msc2020:
+    - "11R04"
+    - "31A15"
+    - "65G20"
+
+sources:
+  - title: "The distribution of totally positive algebraic integers"
+    authors:
+      - "Alexander Smith"
+    id: "arXiv:2111.12660"
+    type: "paper"
+    location: "https://arxiv.org/abs/2111.12660"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Primary mathematical framework formalized unconditionally in pure STD3:
+      minimum principle (Proposition 5.15), transference/Minkowski lattice
+      rounding (Theorem 3.1 & Corollary 3.3), and pruned Chebyshev real-root
+      construction (Proposition 4.1 & Section 4.1).
+  - title: "Upper and lower bounds for the Schur-Siegel-Smyth trace problem (v4)"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "doi:10.5281/zenodo.23563971"
+    type: "other"
+    location: "https://github.com/tejasvi/schur-siegel-smyth-trace-bounds-v4"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Apache-2.0 source for selected ported piecewise-linear measure and
+      closed-form potential modules (AuxCommon/Basic, Resultant,
+      Trace86/Statement, Measure, ClosedForm).
+  - title: "Logarithmic Potentials with External Fields"
+    authors:
+      - "Edward B. Saff"
+      - "Vilmos Totik"
+    type: "book"
+    location: "Springer, Grundlehren der mathematischen Wissenschaften 316 (1997)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Classical potential-theory reference for logarithmic potentials and capacity."
+  - title: "A fast algorithm for particle simulations"
+    authors:
+      - "Leslie Greengard"
+      - "Vladimir Rokhlin"
+    type: "paper"
+    location: "Journal of Computational Physics 73(2) (1987), 325-348"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Fast Multipole Method (M2M/M2L/L2L) adapted here with certified 100-bit outward-rounded integer intervals for both real and complex logarithmic potentials."
+  - title: "Optimization Problems: Constant 86a (The Schur-Siegel-Smyth Trace Constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/86a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/86a.md"
+    relationship: "background"
+    note: "Public problem table cataloging bounds on the Schur-Siegel-Smyth trace constant C_86a."
+
+related_formalizations:
+  - name: "schur-siegel-smyth-trace-bounds-v4"
+    id: "https://github.com/tejasvi/schur-siegel-smyth-trace-bounds-v4"
+    relationship: "adapts"
+    note: "Adapts selected Apache-2.0 piecewise-linear measure modules to Lean 4.36.0 and adds a full unconditional Smith upper-bound formalization plus 100-bit integer 1D-FMM real/complex kernel verifiers."
+
+status:
+  scope: >-
+    Formal proof of Trace86.c86a_schur_siegel_smyth_upper_bound in Lean 4.36.0
+    and Mathlib v4.36.0; Solution.lean and all of its dependencies contain zero
+    sorry and zero native_decide (Challenge.lean retains a placeholder sorry
+    for Comparator).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Trace86.c86a_schur_siegel_smyth_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Prepared with AI assistance. Offline numerical convex optimization and
+        deterministic tree/shard generation scripts synthesized the 28
+        polynomial weights, 3,558 piecewise-linear density knots/masses/heights/slopes,
+        3,556 normalized-moment internal FMM tree nodes, complex root disk
+        enclosures, and 256-panel dyadic U1 witness tree emitted under
+        Trace86/Cert/*.lean (outside the trusted base; every numerical enclosure,
+        Rabin irreducibility check, M2M consistency check, complex-root U2
+        potential bound, and U1 L2L panel positivity check is verified inside
+        Lean 4.36.0 via decide +kernel).
+
+fidelity:
+  divergences: >-
+    Challenge.lean states Trace86.c86a_schur_siegel_smyth_upper_bound directly
+    as (TPTraceLe (1805479825440 / 1000000000000)).Infinite over totally positive
+    algebraic integers alpha in C with minimal polynomial P in Z[X] satisfying
+    traceP P <= (1805479825440 / 1000000000000) * natDegree P, directly implying
+    lim inf (tr(alpha) / deg(alpha)) <= 1805479825440 / 1000000000000.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No independent human or third-party referee report accompanies this
+    formalization.
+
+alignment:
+  namespace: "Trace86"
+  statements:
+    - source: "Infinitude bound (TPTraceLe (1805479825440 / 1000000000000)).Infinite"
+      lean: "Trace86.c86a_schur_siegel_smyth_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditionally proves infinitely many totally positive algebraic integers have trace-to-degree ratio <= 1805479825440/1000000000000."
+    - source: "Smith Proposition 5.15 (minimum principle for arithmetic measures)"
+      lean: "Trace86.arithmetic_of_minPrinciple"
+      module: "Trace86.MinPrinciple"
+      status: "proved"
+      note: "Proves integral log |P| dmu >= 0 for all nonzero P in Z[X] from U1 on [a, b] and U2 on irreducible Q_j."
+    - source: "Smith unconditional real-root rounding & existence theorem"
+      lean: "Trace86.BoundedDensityProb.smith_upper_bound_of_boundedDensity"
+      module: "Trace86.SmithRealRounding"
+      status: "proved"
+      note: "Proves (TPTraceLe U).Infinite from a bounded-density arithmetic probability measure on [a, b] with 0 < a, b - a > 4, and mean < U."
+    - source: "Complex-root logarithmic potential nonnegativity (U2)"
+      lean: "Trace86.Cert.certQ_u2_nonneg"
+      module: "Trace86.Cert.U2Assembly"
+      status: "proved"
+      note: "Assembles 8 parallel U2 shards certifying integral log |Q_j| dmu >= 0 for all 28 irreducible auxiliary polynomials."
+    - source: "Real-line Top-Down L2L potential inequality (U1) on [a, b]"
+      lean: "Trace86.Cert.cert_u1_on_ab"
+      module: "Trace86.Cert.PanelAssembly"
+      status: "proved"
+      note: "Assembles 24 workload-balanced panel shards (256 contiguous dyadic panels) certifying U_mu(x) - sum w_j log |Q_j(x)| >= 0."
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0. Formalizes the unconditional
+  existence theorem of Alexander Smith (arXiv:2111.12660) and adapts selected
+  Apache-2.0 piecewise-linear measure modules of Tejasvi Singh Tomar
+  (schur-siegel-smyth-trace-bounds-v4, doi:10.5281/zenodo.23563971).
