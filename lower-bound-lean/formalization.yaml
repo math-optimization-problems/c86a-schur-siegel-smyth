@@ -8,8 +8,9 @@ project:
     C_86a >= 901112341/500000000 = 1.802224682 (teorth/optimizationproblems
     entry 86a). The formalization adapts Tomar's Apache-2.0 potential-theory
     analytic reduction and checks an 8,679-segment piecewise-linear measure on
-    Giraudin's 8,680-node mesh, 17 auxiliary integer polynomials, and scale-2^100
-    fixed-point 1D Fast Multipole energy and quartic panel bounds inside Lean.
+    Giraudin's CC BY 4.0 8,680-node mesh (see NOTICE for third-party data
+    licensing), 17 auxiliary integer polynomials, and scale-2^100 fixed-point
+    1D Fast Multipole energy and degree-4 panel bounds inside Lean.
   authors:
     - "G. Du"
   license: "Apache-2.0"
@@ -31,14 +32,13 @@ sources:
       - "Tejasvi Singh Tomar"
     id: "doi:10.5281/zenodo.23563971"
     type: "other"
-    location: "https://github.com/tejasvi/schur-siegel-smyth-trace-bounds-v4"
+    location: "https://github.com/tejasvi/schur-siegel-smyth-trace-bounds/tree/d297559f38877ce52e6e6a27f15c44eb5590cf3b"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Apache-2.0 source of the adapted analytic potential-theory reduction and
-      energy-smoothing modules (see NOTICE); establishes the prior Lean 4 lower
-      bound 901111277/500000000. Tomar's CC BY 4.0 data/certificate files are
-      not reused.
+      Apache-2.0 source of the adapted analytic reduction and energy-smoothing
+      modules (see NOTICE for module list and license boundary); establishes
+      the prior Lean 4 lower bound 901111277/500000000.
   - title: "Upper and lower bounds for the Schur-Siegel-Smyth trace problem (v4, paper)"
     authors:
       - "Tejasvi Singh Tomar"
@@ -51,6 +51,17 @@ sources:
       Lemma 2.1 gives the auxiliary-function lower-bound criterion, Remark 2.2
       discusses the polynomial and measure hypotheses, and Lemma 2.3 gives the
       closed-form potential and energy formulas for piecewise-linear densities.
+  - title: "Totally positive algebraic integers with small trace"
+    authors:
+      - "Cong Wang"
+      - "Jie Wu"
+      - "Qiang Wu"
+    id: "doi:10.1090/mcom/3636"
+    type: "paper"
+    location: "Mathematics of Computation 90 (2021), no. 331, 2317-2332"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Classical lower bound C_86a >= 1.793145."
   - title: "New lower bounds for the Schur-Siegel-Smyth trace problem"
     authors:
       - "Bryce Joseph Orloski"
@@ -70,7 +81,7 @@ sources:
     location: "https://arxiv.org/abs/2609.29298"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Establishes C_86a >= 1.80220 using a 6,933-node piecewise-constant density (independently reproduced on the catalog table)."
+    note: "Establishes C_86a >= 1.80220 using a 6,933-node piecewise-constant density; an independent replay is reported in the catalog."
   - title: "The Schur-Siegel-Smyth trace problem: the lower bound 1.8022246"
     authors:
       - "David Niedbala Giraudin"
@@ -103,7 +114,7 @@ sources:
     location: "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/f797b565f3e46ee0e3b5bb1efa4ed748c0c02081"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Unrefereed certificate delta over [K2026] ([FS2026], c86-lower/certificate.json) adding 5x^4 - 21x^3 + 27x^2 - 11x + 1."
+    note: "Unrefereed certificate ([FS2026], c86-lower/certificate.json) adding 5x^4 - 21x^3 + 27x^2 - 11x + 1 for C_86a >= 1.80222466706*."
   - title: "Lower bound C_86 >= 3604449361/2000000000 = 1.8022246805 via 19-polynomial Smyth hat certificate"
     authors:
       - "Alexander LaVerdi"
@@ -173,10 +184,10 @@ sources:
     note: "Catalog accessed 2026-12-15."
 
 related_formalizations:
-  - name: "schur-siegel-smyth-trace-bounds-v4"
-    id: "https://github.com/tejasvi/schur-siegel-smyth-trace-bounds"
+  - name: "schur-siegel-smyth-trace-bounds"
+    id: "https://github.com/tejasvi/schur-siegel-smyth-trace-bounds/tree/d297559f38877ce52e6e6a27f15c44eb5590cf3b"
     relationship: "adapts"
-    note: "Adapts Tomar's analytic reduction and supplies a scale-2^100 1D-FMM Lean verifier for 901112341/500000000."
+    note: "Analytic reduction adapted from Tomar v4."
 
 status:
   scope: >-
@@ -240,15 +251,15 @@ alignment:
       lean: "Trace86.Cert.cert_aux_pos_on_0_8"
       module: "Trace86.Cert.PanelAssembly"
       status: "proved"
-      note: "Proves F(x) = x + (eLoCert - targetCert) - 2*s*U_nu(x) - sum_j w_j*log|Q_j(x)| > 0 off the roots of Q_j on [0, 8], where cBaseIv encloses the negative offset eLoCert - targetCert."
+      note: "Proves strict positivity of F(x) on [0, 8] off the roots of Q_j."
     - source: "Right-tail lower bound on [8, infty)"
       lean: "Trace86.Cert.cert_aux_nonneg_on_ge_8"
       module: "Trace86.Cert.RightTailProof"
       status: "proved"
-      note: "Checks nonnegative coefficients of Q_j(8+t) and lc_j*(8+t)^d - Q_j(8+t) (with positive constant term of Q_j(8+t)), certifies a bound on the combined logarithmic coefficient making the lower envelope nondecreasing on [8, infty), and verifies nonnegativity of that envelope at x = 8, establishing F(x) = x + (eLoCert - targetCert) - 2*s*U_nu(x) - sum_j w_j*log|Q_j(x)| >= 0 for x >= 8."
+      note: "Nonnegative right-tail envelope, proved by shifted coefficient inequalities and the endpoint check at 8."
 
 acknowledgements: >-
-  Tejasvi Singh Tomar (schur-siegel-smyth-trace-bounds, Apache-2.0,
-  doi:10.5281/zenodo.23563971) and David Niedbala Giraudin (8,680 rational
-  mesh nodes and 14 principal polynomials, hexagonmath.org preprint
+  Tejasvi Singh Tomar (schur-siegel-smyth-trace-bounds, commit d297559f,
+  Apache-2.0, doi:10.5281/zenodo.23563971) and David Niedbala Giraudin (8,680
+  rational mesh nodes and 14 principal polynomials, hexagonmath.org preprint
   2611.00275v1, CC BY 4.0).

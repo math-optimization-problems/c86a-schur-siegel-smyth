@@ -4,26 +4,23 @@ Lean 4.36.0 (`Mathlib v4.36.0`) formalizations of lower and upper bounds for [`t
 
 $$\frac{901112341}{500000000} = 1.802224682 \le C_{86a} \le \frac{1805479825440}{1000000000000} = 1.80547982544.$$
 
-The proofs use only the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), without `native_decide`. Comparator `sorry` placeholders occur only in the two `Challenge.lean` files (neither is imported by `Solution.lean`).
+Note that this lower bound is below the unreviewed candidate lower bound $1.8022246983^*$ (`[Son2026g]`) listed on the `86a` catalog table as of 2026-12-15.
 
 ## Packages
 
-- [`lower-bound-lean/`](lower-bound-lean/) — Proves `Trace86.c86a_schur_siegel_smyth_lower_bound`: for every $\varepsilon > 0$, `(TPTraceLe (901112341 / 500000000 - ε)).Finite`, via an auxiliary-function potential-theory reduction and a 1D Fast Multipole kernel certificate (see [`lower-bound-lean/README.md`](lower-bound-lean/README.md) for the comparison table against prior bounds, including `[Son2026g]`).
-- [`upper-bound-lean/`](upper-bound-lean/) — Proves `Trace86.c86a_schur_siegel_smyth_upper_bound`: `(TPTraceLe (1805479825440 / 1000000000000)).Infinite`, via a formalized bounded-density specialization of Alexander Smith's existence method ([arXiv:2111.12660](https://arxiv.org/abs/2111.12660)) paired with a 1D-FMM real and complex-root kernel certificate (the catalog reports an independent replay of `[Pat2026d]` $\approx 1.805483736340$).
+- [`lower-bound-lean/`](lower-bound-lean/) — Proves `Trace86.c86a_schur_siegel_smyth_lower_bound` via an auxiliary-function potential-theory reduction and a 1D Fast Multipole kernel certificate (see [`lower-bound-lean/README.md`](lower-bound-lean/README.md)).
+- [`upper-bound-lean/`](upper-bound-lean/) — Proves `Trace86.c86a_schur_siegel_smyth_upper_bound` via a formalized bounded-density specialization of Alexander Smith's existence method ([arXiv:2111.12660](https://arxiv.org/abs/2111.12660)) paired with a 1D-FMM real and complex-root kernel certificate (see [`upper-bound-lean/README.md`](upper-bound-lean/README.md)).
 
 ## Building
 
 The two subdirectories are independent Lake projects and must be built separately:
 
 ```bash
-# Lower bound (builds Solution, Challenge, and AxiomAudit)
 cd lower-bound-lean && lake exe cache get && lake build
-
-# Upper bound (builds Solution, Challenge, and AxiomAudit)
 cd ../upper-bound-lean && lake exe cache get && lake build
 ```
 
-Prepared with AI assistance (see `formalization.yaml`).
+Prepared with AI assistance (see [`lower-bound-lean/formalization.yaml`](lower-bound-lean/formalization.yaml) and [`upper-bound-lean/formalization.yaml`](upper-bound-lean/formalization.yaml)).
 
 ---
 
