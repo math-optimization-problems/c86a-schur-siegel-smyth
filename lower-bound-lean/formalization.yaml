@@ -77,7 +77,7 @@ sources:
     id: "https://hexagonmath.org/2611.00275v1"
     type: "paper"
     location: "Hexagon 2611.00275v1 (2026), ancillary file cert_SSS_1802224600.json (CC BY 4.0)"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Establishes C_86a >= 1.8022246 using continuous piecewise-linear densities
