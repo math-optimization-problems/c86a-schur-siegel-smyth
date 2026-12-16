@@ -61,7 +61,16 @@ sources:
     location: "Mathematics of Computation 90 (2021), no. 331, 2317-2332"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Classical lower bound C_86a >= 1.793145 (as reported in Flammang 2024; [OSS25] lists 1.7931)."
+    note: "Classical lower bound C_86a >= 1.793145 (as reported in Flammang 2024, [Fla24]; [OSS25] lists 1.7931)."
+  - title: "To answer a question of Professor Georges Rhin"
+    authors:
+      - "Valerie Flammang"
+    id: "arXiv:2401.12951"
+    type: "paper"
+    location: "https://arxiv.org/abs/2401.12951"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Catalog label [Fla24]; p. 1 reports Wang-Wu-Wu (2021) lower bound 1.793145."
   - title: "New lower bounds for the Schur-Siegel-Smyth trace problem"
     authors:
       - "Bryce Joseph Orloski"

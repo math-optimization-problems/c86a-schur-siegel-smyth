@@ -48,8 +48,8 @@ Among the three trailing polynomials (`Q_14..Q_16`), the exact rational weights
 in `Trace86/Cert/Polys.lean` are `w_14 = 1000000 / 10^16 = 10^-10` for
 `Q_14 = 357x - 19` (obtained by offline numerical optimization; scripts not
 included) and `w_15 = w_16 = 1 / 10^16 = 10^-16` for
-`Q_15 = 5x^4 - 21x^3 + 27x^2 - 11x + 1` (also present in `[FS2026]` and
-`[LaV2026]`) and `Q_16 = x^3 - 6x^2 + 8x - 1` (also present in `[LaV2026]`).
+`Q_15 = 5x^4 - 21x^3 + 27x^2 - 11x + 1` (previously used in `[FS2026]` and
+`[LaV2026]`) and `Q_16 = x^3 - 6x^2 + 8x - 1` (previously used in `[LaV2026]`).
 All 17 polynomials enter the verified inequality. All 17 polynomial weights, all
 8,678 interior hat masses, all 8,680 nodal heights (including the two zero
 endpoints), all 8,679 segment slopes, and all 11,203-leaf FMM/panel certificate

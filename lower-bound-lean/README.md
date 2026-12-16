@@ -15,7 +15,7 @@ The certificate uses an 8,679-segment piecewise-linear reference measure on 8,68
 - **Mesh and 14 principal polynomials (CC BY 4.0)**: The 8,680 rational mesh nodes (`Trace86/Cert/Data00..07.lean`) and the 14 monic polynomials `Q_0`–`Q_13` (`certPolys` in `Trace86/Cert/Data.lean`) are reproduced unchanged (converted to Lean literals) from David Niedbala Giraudin ([hexagonmath.org preprint 2611.00275v1](https://hexagonmath.org/2611.00275v1), `cert_SSS_1802224600.json`, CC BY 4.0; see [`../NOTICE`](../NOTICE)).
 - **Three trailing polynomials (`Q_14`–`Q_16`) and offline recomputation**:
   - `Q_14 = 357x - 19` ($w_{14} = 10^{-10}$), obtained by offline numerical optimization (scripts not included).
-  - `Q_15 = 5x^4 - 21x^3 + 27x^2 - 11x + 1` ($w_{15} = 10^{-16}$, also present in `[FS2026]` and `[LaV2026]`) and `Q_16 = x^3 - 6x^2 + 8x - 1` ($w_{16} = 10^{-16}$, also present in `[LaV2026]`). All 17 polynomials enter the verified inequality.
+  - `Q_15 = 5x^4 - 21x^3 + 27x^2 - 11x + 1` ($w_{15} = 10^{-16}$, previously used in `[FS2026]` and `[LaV2026]`) and `Q_16 = x^3 - 6x^2 + 8x - 1` ($w_{16} = 10^{-16}$, previously used in `[LaV2026]`). All 17 polynomials enter the verified inequality.
   - All 17 polynomial weights, measure parameters, and 11,203-leaf FMM/panel tables were recomputed offline on Giraudin's mesh for $901112341/500000000$. The numerical checker and soundness proofs live in `Trace86/Fmm*.lean`.
 
 Selected lower bounds on $C_{86a}$:
@@ -88,8 +88,9 @@ lake build
 
 - **Schur (1918)**: I. Schur, *Über die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit ganzzahligen Koeffizienten*, Math. Z. 1 (1918), 377–402.
 - **Siegel (1945)**: C. L. Siegel, *The trace of totally positive and real algebraic integers*, Ann. of Math. (2) 46 (1945), 302–312.
-- **Smyth (1984)**: C. J. Smyth, *The mean values of totally real algebraic integers*, Math. Comp. 42 (1984), no. 166, 663–681; see also *Totally positive algebraic integers of small trace*, Ann. Inst. Fourier 34 (1984), no. 3, 1–28.
-- **Wang–Wu–Wu (2021)**: C. Wang, J. Wu, and Q. Wu, *Totally positive algebraic integers with small trace*, Math. Comp. 90 (2021), no. 331, 2317–2332 ([doi:10.1090/mcom/3636](https://doi.org/10.1090/mcom/3636)); value $1.793145$ as reported in V. Flammang (`[Fla24]`, 2024) on the `86a` catalog table.
+- **Smyth (1984)**: C. J. Smyth, *Totally positive algebraic integers of small trace*, Ann. Inst. Fourier 34 (1984), no. 3, 1–28 (see also *The mean values of totally real algebraic integers*, Math. Comp. 42 (1984), no. 166, 663–681).
+- **Wang–Wu–Wu (2021)**: C. Wang, J. Wu, and Q. Wu, *Totally positive algebraic integers with small trace*, Math. Comp. 90 (2021), no. 331, 2317–2332 ([doi:10.1090/mcom/3636](https://doi.org/10.1090/mcom/3636)); value $1.793145$ as reported in `[Fla24]` (`[OSS25]` lists $1.7931$).
+- **`[Fla24]`**: V. Flammang, *To answer a question of Professor Georges Rhin*, [arXiv:2401.12951](https://arxiv.org/abs/2401.12951) (2024), p. 1.
 - **`[OSS25]`**: B. J. Orloski, N. Talebizadeh Sardari, and A. Smith, *New lower bounds for the Schur–Siegel–Smyth trace problem*, Math. Comp. 94 (2025), no. 354, 2005–2040 ([doi:10.1090/mcom/4004](https://doi.org/10.1090/mcom/4004), [arXiv:2401.03252](https://arxiv.org/abs/2401.03252)).
 - **Giraudin (2026a)**: D. N. Giraudin, *A new lower bound for the Schur–Siegel–Smyth trace problem*, [arXiv:2609.29298](https://arxiv.org/abs/2609.29298).
 - **Tomar v4**: T. S. Tomar, *Upper and lower bounds for the Schur–Siegel–Smyth trace problem (v4)*, [repository (`d297559f`)](https://github.com/tejasvi/schur-siegel-smyth-trace-bounds/tree/d297559f38877ce52e6e6a27f15c44eb5590cf3b), code [doi:10.5281/zenodo.23563971](https://doi.org/10.5281/zenodo.23563971), paper [doi:10.5281/zenodo.23563968](https://doi.org/10.5281/zenodo.23563968).
