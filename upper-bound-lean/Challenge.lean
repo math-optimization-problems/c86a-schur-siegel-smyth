@@ -1,5 +1,11 @@
 module
 
+/-
+Adapted from Tejasvi Singh Tomar's `schur-siegel-smyth-trace-bounds`
+(https://github.com/tejasvi/schur-siegel-smyth-trace-bounds, commit d297559f38877ce52e6e6a27f15c44eb5590cf3b;
+Apache License, Version 2.0). Modified by G. Du, 2026, for Lean 4.36.0; see NOTICE.
+-/
+
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
