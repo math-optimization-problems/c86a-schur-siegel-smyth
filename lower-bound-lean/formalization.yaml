@@ -76,20 +76,16 @@ sources:
       - "David Niedbala Giraudin"
     id: "https://hexagonmath.org/2611.00275v1"
     type: "paper"
-    location: "Hexagon 2611.00275v1 (2026), ancillary file cert_SSS_1802224600.json (CC BY 4.0)"
+    location: "hexagonmath.org preprint 2611.00275v1 (2026), ancillary file cert_SSS_1802224600.json (CC BY 4.0)"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Establishes C_86a >= 1.8022246 using continuous piecewise-linear densities
       on an 8,680-node rational mesh; CC BY 4.0 source of the 8,680 rational
       mesh nodes in Trace86/Cert/Data00..07.lean and the 14 monic polynomials
-      with nonzero multipliers in Giraudin's Table 1 (Q_0..Q_13 in certPolys,
-      Trace86/Cert/Data.lean), reproduced unchanged as Lean literals (see
-      NOTICE). Trailing polynomials carry exact weights w_14 = 1e-10 (Q_14,
-      selected by offline search) and w_15 = w_16 = 1e-16 (Q_15 also appears
-      in [FS2026] and [LaV2026]; Q_16 also appears in [LaV2026]); all 17
-      polynomial weights, 8,678 interior hat masses, and FMM/panel tables were
-      recomputed offline (see NOTICE).
+      Q_0..Q_13 in Trace86/Cert/Data.lean, reproduced unchanged as Lean literals
+      (see NOTICE). All 17 polynomial weights (including trailing Q_14..Q_16),
+      8,678 interior hat masses, and FMM/panel tables were recomputed offline.
   - title: "Certified lower bound for the Schur-Siegel-Smyth trace constant"
     authors:
       - "Will Kirschenman"
@@ -102,12 +98,12 @@ sources:
   - title: "Lower bound C_86a >= 90111233353/50000000000 = 1.80222466706"
     authors:
       - "FireflySentinel"
-    id: "https://teorth.github.io/optimizationproblems/constants/86a.html"
+    id: "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/f797b565f3e46ee0e3b5bb1efa4ed748c0c02081"
     type: "other"
-    location: "FireflySentinel companion certificate repository (c86-lower/certificate.json, commit f797b565f3e46ee0e3b5bb1efa4ed748c0c02081), tracked as [FS2026] on teorth/optimizationproblems constants/86a.md"
+    location: "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/f797b565f3e46ee0e3b5bb1efa4ed748c0c02081"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Unrefereed certificate delta over [K2026] ([FS2026]) adding 5x^4 - 21x^3 + 27x^2 - 11x + 1."
+    note: "Unrefereed certificate delta over [K2026] ([FS2026], c86-lower/certificate.json) adding 5x^4 - 21x^3 + 27x^2 - 11x + 1."
   - title: "Lower bound C_86 >= 3604449361/2000000000 = 1.8022246805 via 19-polynomial Smyth hat certificate"
     authors:
       - "Alexander LaVerdi"
@@ -178,15 +174,15 @@ sources:
 
 related_formalizations:
   - name: "schur-siegel-smyth-trace-bounds-v4"
-    id: "https://github.com/tejasvi/schur-siegel-smyth-trace-bounds-v4"
+    id: "https://github.com/tejasvi/schur-siegel-smyth-trace-bounds"
     relationship: "adapts"
-    note: "Shares the adapted analytic reduction and replaces the numerical checker with a scale-2^100 1D-FMM Lean verifier for 901112341/500000000."
+    note: "Adapts Tomar's analytic reduction and supplies a scale-2^100 1D-FMM Lean verifier for 901112341/500000000."
 
 status:
   scope: >-
     Proves Trace86.c86a_schur_siegel_smyth_lower_bound in Solution.lean on top
-    of Mathlib v4.36.0. sorry_count counts Solution.lean and its dependencies
-    only; the only placeholder sorry is in Challenge.lean.
+    of Mathlib v4.36.0. The only placeholder sorry occurs in Challenge.lean,
+    outside the Solution import closure.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -252,6 +248,7 @@ alignment:
       note: "Checks nonnegative coefficients of Q_j(8+t) and lc_j*(8+t)^d - Q_j(8+t) (with positive constant term of Q_j(8+t)), certifies a bound on the combined logarithmic coefficient making the lower envelope nondecreasing on [8, infty), and verifies nonnegativity of that envelope at x = 8, establishing F(x) = x + (eLoCert - targetCert) - 2*s*U_nu(x) - sum_j w_j*log|Q_j(x)| >= 0 for x >= 8."
 
 acknowledgements: >-
-  Tejasvi Singh Tomar (schur-siegel-smyth-trace-bounds-v4, Apache-2.0,
+  Tejasvi Singh Tomar (schur-siegel-smyth-trace-bounds, Apache-2.0,
   doi:10.5281/zenodo.23563971) and David Niedbala Giraudin (8,680 rational
-  mesh nodes and 14 principal polynomials, Hexagon 2611.00275v1, CC BY 4.0).
+  mesh nodes and 14 principal polynomials, hexagonmath.org preprint
+  2611.00275v1, CC BY 4.0).
