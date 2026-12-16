@@ -8,7 +8,7 @@ The proofs use only the standard Lean axioms (`propext`, `Classical.choice`, `Qu
 
 ## Packages
 
-- [`lower-bound-lean/`](lower-bound-lean/) — Proves `Trace86.c86a_schur_siegel_smyth_lower_bound`: for every $\varepsilon > 0$, `(TPTraceLe (901112341 / 500000000 - ε)).Finite`, using an auxiliary-function potential-theory reduction and a 1D Fast Multipole kernel certificate (improving Tomar's v4 Lean lower bound `901111277/500000000` by $2.128 \times 10^{-6}$; not the largest bound listed in the 86a catalog — see table in [`lower-bound-lean/README.md`](lower-bound-lean/README.md)).
+- [`lower-bound-lean/`](lower-bound-lean/) — Proves `Trace86.c86a_schur_siegel_smyth_lower_bound`: for every $\varepsilon > 0$, `(TPTraceLe (901112341 / 500000000 - ε)).Finite`, using an auxiliary-function potential-theory reduction and a 1D Fast Multipole kernel certificate. As of 2026-12-15 on the `86a` catalog, this bound lies below only the starred candidate `[Son2026g]` (gap $1.63 \times 10^{-8}$) and exceeds all recorded unstarred lower bounds (see table in [`lower-bound-lean/README.md`](lower-bound-lean/README.md)).
 - [`upper-bound-lean/`](upper-bound-lean/) — Proves `Trace86.c86a_schur_siegel_smyth_upper_bound`: `(TPTraceLe (1805479825440 / 1000000000000)).Infinite`, using a formalized bounded-density specialization of Alexander Smith's existence method ([arXiv:2111.12660](https://arxiv.org/abs/2111.12660)) paired with a 1D-FMM real and complex-root kernel certificate (compared with `[Pat2026d]` $\approx 1.805483736340$, independently reproduced on the catalog upper-bound table).
 
 ## Building

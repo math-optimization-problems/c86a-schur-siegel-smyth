@@ -81,12 +81,14 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Establishes C_86a >= 1.8022246 using continuous piecewise-linear densities
-      on an 8,680-node rational mesh; source of the 8,680 rational mesh nodes
-      and 14 principal monic polynomials Q_0..Q_13 reproduced unchanged as Lean
-      literals (CC BY 4.0, see NOTICE). Trailing polynomials Q_15 and Q_16 also
-      appear in prior 86a catalog pools ([FS2026], [LaV2026]), and Q_14 was
-      selected by offline search; all 17 polynomial weights, 8,678 interior hat
-      masses, and FMM/panel tables were recomputed offline (see NOTICE).
+      on an 8,680-node rational mesh; CC BY 4.0 source of the 8,680 rational
+      mesh nodes in Trace86/Cert/Data00..07.lean and the 14 principal monic
+      polynomials Q_0..Q_13 in certPolys (Trace86/Cert/Data.lean), reproduced
+      unchanged as Lean literals (see NOTICE). Trailing polynomials carry exact
+      weights w_14 = 1e-10 (Q_14, selected by offline search) and w_15 = w_16 =
+      1e-16 (Q_15, Q_16, which also appear in [FS2026] and [LaV2026]); all 17
+      polynomial weights, 8,678 interior hat masses, and FMM/panel tables were
+      recomputed offline (see NOTICE).
   - title: "Certified lower bound for the Schur-Siegel-Smyth trace constant"
     authors:
       - "Will Kirschenman"
@@ -96,12 +98,12 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Reported rational/Arb/MPFR certificate 225278083/125000000 = 1.802224664* ([K2026]) on Giraudin's 8,680-node mesh."
-  - title: "Lower bound C_86 >= 90111233353/50000000000 = 1.80222466706"
+  - title: "Lower bound C_86a >= 90111233353/50000000000 = 1.80222466706"
     authors:
       - "FireflySentinel"
-    id: "https://github.com/FireflySentinel"
+    id: "https://teorth.github.io/optimizationproblems/constants/86a.html"
     type: "other"
-    location: "teorth/optimizationproblems constants/86a.md entry [FS2026] (commit f797b565f3e46ee0e3b5bb1efa4ed748c0c02081)"
+    location: "FireflySentinel companion certificate repository (c86-lower/certificate.json, commit f797b565f3e46ee0e3b5bb1efa4ed748c0c02081), tracked as [FS2026] on teorth/optimizationproblems constants/86a.md"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Unrefereed certificate delta over [K2026] ([FS2026]) adding 5x^4 - 21x^3 + 27x^2 - 11x + 1."
