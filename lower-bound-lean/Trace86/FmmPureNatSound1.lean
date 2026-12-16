@@ -4,6 +4,7 @@ public import Trace86.FmmPureNat
 public import AuxCommon.LogDivSound
 public import Trace86.FmmEnergySound3
 public import Trace86.FmmNatFastSound7b
+import Trace86.FmmPanelSound4
 
 @[expose] public section
 

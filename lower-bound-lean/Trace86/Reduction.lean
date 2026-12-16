@@ -8,6 +8,7 @@ Modified by G. Du, 2026, for Lean 4.36.0; see NOTICE for provenance and modifica
 public import AuxCommon.Averaging
 public import AuxCommon.Northcott
 public import Trace86.Statement
+import AuxCommon.Energy.Nu
 
 @[expose] public section
 

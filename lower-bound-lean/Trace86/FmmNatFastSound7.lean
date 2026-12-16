@@ -3,6 +3,7 @@ module
 public import Trace86.FmmNatFastSound3
 public import Trace86.FmmEnergySound
 public import Trace86.FmmPanelSound2
+import Trace86.FmmPanelSound3
 
 @[expose] public section
 

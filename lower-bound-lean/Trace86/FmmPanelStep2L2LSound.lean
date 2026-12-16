@@ -6,6 +6,7 @@ public import Trace86.FmmNatFastSound5
 public import Trace86.FmmNatFastSound6
 public import Trace86.FmmPanelSound6
 public import Trace86.FmmPureNatSound2
+import Trace86.Cert.Polys
 
 @[expose] public section
 

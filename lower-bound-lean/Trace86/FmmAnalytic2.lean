@@ -1,6 +1,7 @@
 module
 
 public import Trace86.FmmAnalytic
+import AuxCommon.EnergyProof
 
 
 @[expose] public section

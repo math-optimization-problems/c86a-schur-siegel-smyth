@@ -3,6 +3,7 @@ module
 public import Trace86.Cert.TreeValid
 public import Trace86.Cert.Polys
 public import Trace86.Cert.PanelTop
+import Trace86.Cert.EnergyAssembly
 
 
 @[expose] public section

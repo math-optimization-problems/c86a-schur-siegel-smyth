@@ -3,6 +3,7 @@ module
 public import Trace86.FmmPolyAbsorb
 public import Trace86.FmmKronSound2
 public import Trace86.FmmPanelSound4
+import Trace86.FmmPanelSound5
 
 @[expose] public section
 

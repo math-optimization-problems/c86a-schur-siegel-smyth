@@ -2,6 +2,7 @@ module
 
 public import Trace86.FmmKron
 public import Trace86.FmmArithSound
+import Trace86.FmmAnalytic2
 
 @[expose] public section
 

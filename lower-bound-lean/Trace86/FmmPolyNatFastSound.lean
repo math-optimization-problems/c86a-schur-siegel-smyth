@@ -2,6 +2,7 @@ module
 
 public import Trace86.FmmPolyNatFast
 public import Trace86.FmmNatFastSound2
+import Trace86.FmmEnergySound2
 
 @[expose] public section
 

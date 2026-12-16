@@ -8,6 +8,7 @@ Modified by G. Du, 2026, for Lean 4.36.0; see NOTICE for provenance and modifica
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+import AuxCommon.Energy.Kernel
 
 @[expose] public section
 

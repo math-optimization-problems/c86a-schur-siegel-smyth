@@ -2,6 +2,7 @@ module
 
 public import Trace86.FmmTreeWalk
 public import Trace86.FmmNatFast
+import Trace86.Cert.TreeData06
 
 @[expose] public section
 

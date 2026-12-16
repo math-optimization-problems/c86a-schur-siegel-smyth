@@ -1,6 +1,7 @@
 module
 
 public import Trace86.Cert.Tree
+import Trace86.Cert.Energy09
 
 @[expose] public section
 

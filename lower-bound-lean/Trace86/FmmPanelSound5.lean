@@ -1,6 +1,7 @@
 module
 
 public import Trace86.FmmPanelSound4
+import Trace86.FmmPureNatSound1
 
 
 @[expose] public section

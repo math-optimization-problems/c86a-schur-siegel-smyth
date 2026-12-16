@@ -2,6 +2,7 @@ module
 
 public import Trace86.FmmNatFast
 public import Trace86.FmmKronSound2
+import Trace86.RightTail
 
 @[expose] public section
 

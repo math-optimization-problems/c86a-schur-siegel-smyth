@@ -1,6 +1,7 @@
 module
 
 public import Trace86.FmmTreeWalk
+import Trace86.Cert.TreeData01
 
 @[expose] public section
 

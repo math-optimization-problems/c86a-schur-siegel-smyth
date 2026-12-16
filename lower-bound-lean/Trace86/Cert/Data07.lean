@@ -1,5 +1,7 @@
 module
 
+import Trace86.Cert.Data02
+
 @[expose] public section
 
 namespace Trace86.Cert

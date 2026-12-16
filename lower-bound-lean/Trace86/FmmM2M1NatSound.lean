@@ -2,6 +2,7 @@ module
 
 public import Trace86.FmmM2M1Nat
 public import Trace86.FmmEnergyStep3Sound2
+import Trace86.FmmPoly1IntSound2
 
 @[expose] public section
 

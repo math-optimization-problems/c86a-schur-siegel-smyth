@@ -3,6 +3,7 @@ module
 public import AuxCommon.LogDivSound
 public import Trace86.FmmArith
 public import Trace86.ClosedForm
+import Trace86.Reduction
 
 
 @[expose] public section

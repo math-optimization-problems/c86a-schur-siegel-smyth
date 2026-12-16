@@ -1,6 +1,7 @@
 module
 
 public import Trace86.FmmPanelStep2M2LSound
+import Trace86.FmmPanelDeg4Sound2
 
 @[expose] public section
 

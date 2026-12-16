@@ -2,6 +2,7 @@ module
 
 public import Trace86.FmmAnalytic2
 public import Trace86.Measure
+import Trace86.FmmKronSound2
 
 
 @[expose] public section

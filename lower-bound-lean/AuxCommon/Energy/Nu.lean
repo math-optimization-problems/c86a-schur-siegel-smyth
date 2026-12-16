@@ -7,6 +7,7 @@ Modified by G. Du, 2026, for Lean 4.36.0; see NOTICE for provenance and modifica
 
 public import AuxCommon.Energy.Circle
 public import AuxCommon.Basic
+import Trace86.ClosedForm
 
 @[expose] public section
 

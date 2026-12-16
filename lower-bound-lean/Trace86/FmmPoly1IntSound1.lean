@@ -4,6 +4,7 @@ public import Trace86.FmmPoly1Int
 public import Trace86.FmmPanelStep2M2LSound
 public import Trace86.FmmPanelSound3
 public import Trace86.FmmPolyAbsorbSound2
+import Trace86.FmmEnergyStep3Sound2
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Trace86.ClosedForm
+import Trace86.FmmArithSound
 
 
 @[expose] public section

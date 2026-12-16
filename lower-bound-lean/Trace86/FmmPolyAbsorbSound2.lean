@@ -2,6 +2,7 @@ module
 
 public import Trace86.FmmPolyAbsorbSound
 public import Trace86.FmmPolyNatFastSound
+import Trace86.FmmNatFastSound6
 
 @[expose] public section
 

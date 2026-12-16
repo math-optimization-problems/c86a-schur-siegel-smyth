@@ -2,6 +2,7 @@ module
 
 public import Trace86.FmmEnergySound
 public import Trace86.FmmKronSound2
+import Trace86.FmmNatFastSound4
 
 
 @[expose] public section

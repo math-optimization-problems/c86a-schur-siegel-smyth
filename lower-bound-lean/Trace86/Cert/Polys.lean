@@ -2,6 +2,7 @@ module
 
 public import Trace86.Cert.DataCheck
 public import Trace86.FmmPanelSound6
+import Trace86.FmmPureNatSound2
 
 
 @[expose] public section

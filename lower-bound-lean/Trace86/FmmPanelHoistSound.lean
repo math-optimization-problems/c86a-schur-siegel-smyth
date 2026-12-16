@@ -3,6 +3,7 @@ module
 public import Trace86.FmmPanelHoist
 public import Trace86.FmmPureNatSound2
 public import Trace86.FmmPoly1IntSound3
+import Trace86.FmmPanelDeg4Sound4
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Trace86.FmmPoly1IntSound2
+import Trace86.FmmEnergyStep3Sound3
 
 @[expose] public section
 

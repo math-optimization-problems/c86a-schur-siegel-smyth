@@ -1,6 +1,7 @@
 module
 
 public import Trace86.FmmEnergySound3
+import Trace86.Cert.DataCheck
 
 
 @[expose] public section

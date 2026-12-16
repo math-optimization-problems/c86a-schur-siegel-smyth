@@ -3,6 +3,7 @@ module
 public import Trace86.FmmArithSound
 public import Trace86.FmmAnalytic2
 public import Trace86.FmmTreeWalk
+import Trace86.FmmNatFastSound2
 
 
 @[expose] public section

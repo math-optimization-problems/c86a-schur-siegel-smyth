@@ -2,6 +2,7 @@ module
 
 public import Trace86.RightTail
 public import Trace86.Cert.Polys
+import Trace86.FmmPanelDeg4Sound1
 
 
 @[expose] public section

@@ -1,6 +1,7 @@
 module
 
 public import Trace86.FmmPanelStep2L2LSound
+import Trace86.Cert.RightTailProof
 
 @[expose] public section
 

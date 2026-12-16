@@ -6,6 +6,8 @@ Modified by G. Du, 2026, for Lean 4.36.0; see NOTICE for provenance and modifica
 -/
 
 public import Mathlib
+import Trace86.Cert.PanelTop
+import Trace86.Cert.TreeCheck00
 
 @[expose] public section
 

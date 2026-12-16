@@ -6,6 +6,7 @@ Modified by G. Du, 2026, for Lean 4.36.0; see NOTICE for provenance and modifica
 -/
 
 public import AuxCommon.Energy.Kernel
+import AuxCommon.ChallengeDefs
 
 @[expose] public section
 

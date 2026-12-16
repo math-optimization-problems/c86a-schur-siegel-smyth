@@ -1,5 +1,7 @@
 module
 
+import Trace86.Cert.Data07
+
 @[expose] public section
 
 namespace AuxCore

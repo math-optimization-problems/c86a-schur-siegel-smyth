@@ -2,6 +2,7 @@ module
 
 public import Trace86.FmmPanelDeg4
 public import Trace86.FmmPureNatSound2
+import Trace86.FmmPanelStep2L2LSound
 
 @[expose] public section
 
