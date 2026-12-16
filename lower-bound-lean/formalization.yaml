@@ -61,7 +61,7 @@ sources:
     location: "Mathematics of Computation 90 (2021), no. 331, 2317-2332"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Classical lower bound C_86a >= 1.793145."
+    note: "Classical lower bound C_86a >= 1.793145 (as reported in Flammang 2024; [OSS25] lists 1.7931)."
   - title: "New lower bounds for the Schur-Siegel-Smyth trace problem"
     authors:
       - "Bryce Joseph Orloski"

@@ -50,8 +50,7 @@ in `Trace86/Cert/Polys.lean` are `w_14 = 1000000 / 10^16 = 10^-10` for
 included) and `w_15 = w_16 = 1 / 10^16 = 10^-16` for
 `Q_15 = 5x^4 - 21x^3 + 27x^2 - 11x + 1` (also present in `[FS2026]` and
 `[LaV2026]`) and `Q_16 = x^3 - 6x^2 + 8x - 1` (also present in `[LaV2026]`).
-Both `Q_15` and `Q_16` are retained with weight `10^-16`; the certificate
-verifies the full 17-polynomial combination. All 17 polynomial weights, all
+All 17 polynomials enter the verified inequality. All 17 polynomial weights, all
 8,678 interior hat masses, all 8,680 nodal heights (including the two zero
 endpoints), all 8,679 segment slopes, and all 11,203-leaf FMM/panel certificate
 tables were recomputed offline on Giraudin's 8,680-node mesh for

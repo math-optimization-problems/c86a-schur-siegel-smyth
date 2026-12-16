@@ -7,15 +7,15 @@ theorem Trace86.c86a_schur_siegel_smyth_lower_bound (ε : ℝ) (hε : 0 < ε) :
     (TPTraceLe ((901112341 : ℝ) / 500000000 - ε)).Finite
 ```
 
-The certificate uses an 8,679-segment piecewise-linear reference measure on 8,680 rational nodes, 17 auxiliary integer polynomials (`Q_0`–`Q_16`), and scale-$2^{100}$ fixed-point 1D Fast Multipole (M2M/M2L/L2L) interval checks inside the Lean kernel. The only `sorry` in `lower-bound-lean/` is the Comparator placeholder in `Challenge.lean` (not imported by `Solution.lean`); `Solution.lean` uses only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `native_decide`.
+The certificate uses an 8,679-segment piecewise-linear reference measure on 8,680 rational nodes, 17 auxiliary integer polynomials (`Q_0`–`Q_16`), and scale-$2^{100}$ fixed-point 1D Fast Multipole (M2M/M2L/L2L) interval checks inside the Lean kernel.
 
 ## Provenance and Prior Bounds
 
-- **Adapted analytic bridge (Apache-2.0)**: Selected potential-theory, energy-smoothing, resultant, Northcott, and piecewise-linear reduction modules are adapted from Tejasvi Singh Tomar's v4 Lean development (see [`../NOTICE`](../NOTICE) and per-file headers; Tomar's numerical certificates are not reused).
+- **Adapted analytic bridge (Apache-2.0)**: Selected potential-theory, energy-smoothing, resultant, Northcott, and piecewise-linear reduction modules are adapted from Tejasvi Singh Tomar's v4 Lean development (see [`../NOTICE`](../NOTICE) for full file-by-file attribution; Tomar's numerical certificates are not reused).
 - **Mesh and 14 principal polynomials (CC BY 4.0)**: The 8,680 rational mesh nodes (`Trace86/Cert/Data00..07.lean`) and the 14 monic polynomials `Q_0`–`Q_13` (`certPolys` in `Trace86/Cert/Data.lean`) are reproduced unchanged (converted to Lean literals) from David Niedbala Giraudin ([hexagonmath.org preprint 2611.00275v1](https://hexagonmath.org/2611.00275v1), `cert_SSS_1802224600.json`, CC BY 4.0; see [`../NOTICE`](../NOTICE)).
 - **Three trailing polynomials (`Q_14`–`Q_16`) and offline recomputation**:
   - `Q_14 = 357x - 19` ($w_{14} = 10^{-10}$), obtained by offline numerical optimization (scripts not included).
-  - `Q_15 = 5x^4 - 21x^3 + 27x^2 - 11x + 1` ($w_{15} = 10^{-16}$, also present in `[FS2026]` and `[LaV2026]`) and `Q_16 = x^3 - 6x^2 + 8x - 1` ($w_{16} = 10^{-16}$, also present in `[LaV2026]`). Both polynomials are retained with weight $10^{-16}$; the certificate verifies the full 17-polynomial combination.
+  - `Q_15 = 5x^4 - 21x^3 + 27x^2 - 11x + 1` ($w_{15} = 10^{-16}$, also present in `[FS2026]` and `[LaV2026]`) and `Q_16 = x^3 - 6x^2 + 8x - 1` ($w_{16} = 10^{-16}$, also present in `[LaV2026]`). All 17 polynomials enter the verified inequality.
   - All 17 polynomial weights, measure parameters, and 11,203-leaf FMM/panel tables were recomputed offline on Giraudin's mesh for $901112341/500000000$. The numerical checker and soundness proofs live in `Trace86/Fmm*.lean`.
 
 Selected lower bounds on $C_{86a}$:
@@ -23,9 +23,9 @@ Selected lower bounds on $C_{86a}$:
 | Reference | Lower bound | This bound $-$ reference |
 | :--- | :--- | :--- |
 | Schur (1918) | $\sqrt{e} \approx 1.648721$ | — |
-| Siegel (1945) | $1.733610$ | — |
+| Siegel (1945) | $\approx 1.73361$ | — |
 | Smyth (1984) | $1.7719$ | — |
-| Wang–Wu–Wu (2021) | $1.793145$ | — |
+| Wang–Wu–Wu (2021) | $1.793145$ (as reported in Flammang 2024; `[OSS25]` lists $1.7931$) | — |
 | Orloski–Talebizadeh Sardari–Smith (`[OSS25]`) | $1.80203$ | $1.94682 \times 10^{-4}$ |
 | Giraudin ([arXiv:2609.29298](https://arxiv.org/abs/2609.29298), 6,933 nodes) | $1.80220$ | $2.4682 \times 10^{-5}$ |
 | Tomar v4 (Lean 4) | $901111277/500000000 = 1.802222554$ | $2.128 \times 10^{-6}$ |
@@ -33,11 +33,11 @@ Selected lower bounds on $C_{86a}$:
 | Kirschenman (`[K2026]`) | $225278083/125000000 = 1.802224664^*$ | $1.8 \times 10^{-8}$ |
 | FireflySentinel (`[FS2026]`) | $90111233353/50000000000 = 1.80222466706^*$ | $1.494 \times 10^{-8}$ |
 | LaVerdi (`[LaV2026]`) | $3604449361/2000000000 = 1.8022246805^*$ | $1.5 \times 10^{-9}$ |
-| Kairui Feng (`[Feng2026c86]`, unreviewed) | $901112340327/500000000000 = 1.802224680654^*$ | $1.346 \times 10^{-9}$ |
+| Kairui Feng (`[Feng2026c86]`) | $901112340327/500000000000 = 1.802224680654^*$ | $1.346 \times 10^{-9}$ |
 | **This formalization (Lean 4, unreviewed)** | **$901112341/500000000 = 1.802224682$** | — |
-| Sonny (`[Son2026g]`, unreviewed) | $18022246983/10000000000 = 1.8022246983^*$ | $-1.63 \times 10^{-8}$ |
+| Sonny (`[Son2026g]`) | $18022246983/10000000000 = 1.8022246983^*$ | $-1.63 \times 10^{-8}$ |
 
-Compiled from the [`teorth/optimizationproblems` `86a` catalog](https://teorth.github.io/optimizationproblems/constants/86a.html) (accessed 2026-12-15) and linked primary sources; asterisks `*` mark limited independent verification under the catalog's convention. This bound lies below the unreviewed candidate lower bound `[Son2026g]` ($1.8022246983^*$).
+Compiled from the [`teorth/optimizationproblems` `86a` catalog](https://teorth.github.io/optimizationproblems/constants/86a.html) (accessed 2026-12-15) and linked primary sources; asterisks `*` mark limited independent verification under the catalog's convention.
 
 ## Proof Architecture (Selected Modules)
 
@@ -72,6 +72,7 @@ where $\mathrm{target} = 901112341/500000000$ and $U_{\nu}(x) = \int \log|x - y|
 ## Scope and Verification Boundaries
 
 - The catalog lower-limit definition $\liminf_{\alpha \in \mathcal{A}} \operatorname{tr}(\alpha)/\deg(\alpha) \ge c$ is equivalent to $\forall \varepsilon > 0,\ \#\{\alpha \in \mathcal{A} : \operatorname{tr}(\alpha)/\deg(\alpha) \le c - \varepsilon\} < \infty$ (strict and nonstrict inequalities are interchangeable via $\varepsilon / 2$); this equivalence to the $\liminf$ formulation lies outside Lean.
+- The only `sorry` in `lower-bound-lean/` is the Comparator placeholder in `Challenge.lean` (not imported by `Solution.lean`); `Solution.lean` depends only on `propext`, `Classical.choice`, and `Quot.sound`, with no `native_decide`.
 - Offline optimization and certificate-generation scripts are not included in this repository. Lean checks the supplied certificate primarily via `decide +kernel` (along with `decide`, `norm_num`, and `rfl`).
 
 ## Building
@@ -87,8 +88,8 @@ lake build
 
 - **Schur (1918)**: I. Schur, *Über die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit ganzzahligen Koeffizienten*, Math. Z. 1 (1918), 377–402.
 - **Siegel (1945)**: C. L. Siegel, *The trace of totally positive and real algebraic integers*, Ann. of Math. (2) 46 (1945), 302–312.
-- **Smyth (1984)**: C. J. Smyth, *The mean values of totally real algebraic integers*, Math. Comp. 42 (1984), no. 166, 663–681.
-- **Wang–Wu–Wu (2021)**: C. Wang, J. Wu, and Q. Wu, *Totally positive algebraic integers with small trace*, Math. Comp. 90 (2021), no. 331, 2317–2332 ([doi:10.1090/mcom/3636](https://doi.org/10.1090/mcom/3636)).
+- **Smyth (1984)**: C. J. Smyth, *The mean values of totally real algebraic integers*, Math. Comp. 42 (1984), no. 166, 663–681; see also *Totally positive algebraic integers of small trace*, Ann. Inst. Fourier 34 (1984), no. 3, 1–28.
+- **Wang–Wu–Wu (2021)**: C. Wang, J. Wu, and Q. Wu, *Totally positive algebraic integers with small trace*, Math. Comp. 90 (2021), no. 331, 2317–2332 ([doi:10.1090/mcom/3636](https://doi.org/10.1090/mcom/3636)); value $1.793145$ as reported in V. Flammang (`[Fla24]`, 2024) on the `86a` catalog table.
 - **`[OSS25]`**: B. J. Orloski, N. Talebizadeh Sardari, and A. Smith, *New lower bounds for the Schur–Siegel–Smyth trace problem*, Math. Comp. 94 (2025), no. 354, 2005–2040 ([doi:10.1090/mcom/4004](https://doi.org/10.1090/mcom/4004), [arXiv:2401.03252](https://arxiv.org/abs/2401.03252)).
 - **Giraudin (2026a)**: D. N. Giraudin, *A new lower bound for the Schur–Siegel–Smyth trace problem*, [arXiv:2609.29298](https://arxiv.org/abs/2609.29298).
 - **Tomar v4**: T. S. Tomar, *Upper and lower bounds for the Schur–Siegel–Smyth trace problem (v4)*, [repository (`d297559f`)](https://github.com/tejasvi/schur-siegel-smyth-trace-bounds/tree/d297559f38877ce52e6e6a27f15c44eb5590cf3b), code [doi:10.5281/zenodo.23563971](https://doi.org/10.5281/zenodo.23563971), paper [doi:10.5281/zenodo.23563968](https://doi.org/10.5281/zenodo.23563968).

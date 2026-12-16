@@ -4,7 +4,7 @@ Lean 4.36.0 (`Mathlib v4.36.0`) formalizations of lower and upper bounds for [`t
 
 $$\frac{901112341}{500000000} = 1.802224682 \le C_{86a} \le \frac{1805479825440}{1000000000000} = 1.80547982544.$$
 
-Note that this lower bound is below the unreviewed candidate lower bound $1.8022246983^*$ (`[Son2026g]`) listed on the `86a` catalog table as of 2026-12-15.
+The unreviewed candidate lower bound $1.8022246983^*$ (`[Son2026g]`) listed on the `86a` catalog table as of 2026-12-15 is larger.
 
 ## Packages
 
@@ -26,4 +26,4 @@ Prepared with AI assistance (see [`lower-bound-lean/formalization.yaml`](lower-b
 
 ## License
 
-Copyright (c) 2026 G. Du. Portions copyright Tejasvi Singh Tomar (Apache-2.0). Project code is licensed under [Apache-2.0](LICENSE); the rational mesh and 14 principal auxiliary polynomials in `lower-bound-lean/` are derived from David Niedbala Giraudin's CC BY 4.0 certificate (see [`NOTICE`](NOTICE) for attribution and modifications).
+Copyright (c) 2026 G. Du. Portions copyright Tejasvi Singh Tomar (Apache-2.0). Project code is licensed under [Apache-2.0](LICENSE); the rational mesh and 14 principal auxiliary polynomials in `lower-bound-lean/` are reproduced unchanged (converted to Lean literals) from David Niedbala Giraudin's CC BY 4.0 certificate (see [`NOTICE`](NOTICE) for attribution and modifications).
