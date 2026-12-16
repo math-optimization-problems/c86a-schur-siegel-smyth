@@ -82,11 +82,12 @@ sources:
     note: >-
       Establishes C_86a >= 1.8022246 using continuous piecewise-linear densities
       on an 8,680-node rational mesh; CC BY 4.0 source of the 8,680 rational
-      mesh nodes in Trace86/Cert/Data00..07.lean and the 14 principal monic
-      polynomials Q_0..Q_13 in certPolys (Trace86/Cert/Data.lean), reproduced
-      unchanged as Lean literals (see NOTICE). Trailing polynomials carry exact
-      weights w_14 = 1e-10 (Q_14, selected by offline search) and w_15 = w_16 =
-      1e-16 (Q_15, Q_16, which also appear in [FS2026] and [LaV2026]); all 17
+      mesh nodes in Trace86/Cert/Data00..07.lean and the 14 monic polynomials
+      with nonzero multipliers in Giraudin's Table 1 (Q_0..Q_13 in certPolys,
+      Trace86/Cert/Data.lean), reproduced unchanged as Lean literals (see
+      NOTICE). Trailing polynomials carry exact weights w_14 = 1e-10 (Q_14,
+      selected by offline search) and w_15 = w_16 = 1e-16 (Q_15 also appears
+      in [FS2026] and [LaV2026]; Q_16 also appears in [LaV2026]); all 17
       polynomial weights, 8,678 interior hat masses, and FMM/panel tables were
       recomputed offline (see NOTICE).
   - title: "Certified lower bound for the Schur-Siegel-Smyth trace constant"
@@ -229,7 +230,7 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Equivalent to C_86a >= 901112341/500000000 (liminf step outside Lean)."
-    - source: "Gaussian-kernel logarithmic energy smoothing (Saff-Totik Lemma I.1.8 + Jensen)"
+    - source: "Circle-measure smoothing and a Gaussian-kernel proof of the logarithmic energy inequality (Saff-Totik Lemma I.1.8 + Jensen)"
       lean: "AuxCommon.energySmoothing"
       module: "AuxCommon.EnergyProof"
       status: "proved"
